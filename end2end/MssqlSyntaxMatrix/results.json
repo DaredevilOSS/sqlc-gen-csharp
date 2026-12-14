@@ -384,37 +384,35 @@
     "schemaError": null,
     "builds": {
       "upstream": {
-        "status": "Error",
-        "level": "Error",
-        "error": "query.sql:1:1: expected ), got message",
+        "status": "Panic",
+        "level": "Panic",
+        "error": "panic: runtime error: invalid memory address or nil pointer dereference\ngithub.com/sqlc-dev/sqlc/internal/sql/validate.validateCopyfrom({0x?, 0x?})\ngithub.com/sqlc-dev/sqlc/internal/sql/validate.Cmd({0x?, 0x?}, {0x?, 0x?}, {0x?, 0x?})\ngithub.com/sqlc-dev/sqlc/internal/compiler.(*Compiler).parseQueryCore(0x?, 0x?, {0x?, 0x?}, 0x?)\ngithub.com/sqlc-dev/sqlc/internal/compiler.(*Compiler).parseQuery(0x?, {0x?, 0x?}, 0x?, {{0x?}})\ngithub.com/sqlc-dev/sqlc/internal/compiler.(*Compiler).analyzeStatements.func1(...)",
         "queries": [
           {
             "name": "CopyEntries",
-            "level": "Error",
+            "level": "Panic",
             "findings": [
-              "Error: query.sql:1:1: expected ), got message"
+              "Panic: sqlc panics: panic: runtime error: invalid memory address or nil pointer dereference"
             ]
           }
         ]
       },
       "patched": {
-        "status": "Error",
-        "level": "Error",
-        "error": "query.sql:1:1: expected ), got message",
+        "status": "Ok",
+        "level": "Ok",
+        "error": "",
         "queries": [
           {
             "name": "CopyEntries",
-            "level": "Error",
-            "findings": [
-              "Error: query.sql:1:1: expected ), got message"
-            ]
+            "level": "Ok",
+            "findings": []
           }
         ]
       }
     },
-    "plugin": "Skipped",
+    "plugin": "Ok",
     "pluginError": "",
-    "compile": "Skipped",
+    "compile": "Ok",
     "compileError": "",
     "oracle": {
       "CopyEntries": {
@@ -3075,37 +3073,59 @@
     "schemaError": null,
     "builds": {
       "upstream": {
-        "status": "Error",
-        "level": "Error",
-        "error": "query.sql:1:1: unknown column \u0022day\u0022",
+        "status": "Ok",
+        "level": "Mismatch",
+        "error": "",
         "queries": [
           {
             "name": "DateFunctions",
-            "level": "Error",
+            "level": "Mismatch",
             "findings": [
-              "Error: query.sql:1:1: unknown column \u0022day\u0022"
+              "Mismatch: parameter @days has no type (SQL Server: int)",
+              "Mismatch: parameter @until has no type (SQL Server: datetimeoffset(7))",
+              "Mismatch: column shifted has no type",
+              "Mismatch: column days_between has no type",
+              "Mismatch: column seconds_since has no type",
+              "Mismatch: column year_part has no type",
+              "Mismatch: column month_name has no type",
+              "Mismatch: column y has no type",
+              "Mismatch: column month_end has no type",
+              "Mismatch: column fixed_date has no type",
+              "Mismatch: column month_start has no type",
+              "Minor: column fixed_date: sqlc nullable, SQL Server NOT NULL"
             ]
           }
         ]
       },
       "patched": {
-        "status": "Error",
-        "level": "Error",
-        "error": "query.sql:1:1: unknown column \u0022day\u0022",
+        "status": "Ok",
+        "level": "Mismatch",
+        "error": "",
         "queries": [
           {
             "name": "DateFunctions",
-            "level": "Error",
+            "level": "Mismatch",
             "findings": [
-              "Error: query.sql:1:1: unknown column \u0022day\u0022"
+              "Mismatch: parameter @days has no type (SQL Server: int)",
+              "Mismatch: parameter @until has no type (SQL Server: datetimeoffset(7))",
+              "Mismatch: column shifted has no type",
+              "Mismatch: column days_between has no type",
+              "Mismatch: column seconds_since has no type",
+              "Mismatch: column year_part has no type",
+              "Mismatch: column month_name has no type",
+              "Mismatch: column y has no type",
+              "Mismatch: column month_end has no type",
+              "Mismatch: column fixed_date has no type",
+              "Mismatch: column month_start has no type",
+              "Minor: column fixed_date: sqlc nullable, SQL Server NOT NULL"
             ]
           }
         ]
       }
     },
-    "plugin": "Skipped",
+    "plugin": "Ok",
     "pluginError": "",
-    "compile": "Skipped",
+    "compile": "Ok",
     "compileError": "",
     "oracle": {
       "DateFunctions": {
@@ -3327,20 +3347,20 @@
       "upstream": {
         "status": "Error",
         "level": "Error",
-        "error": "query.sql:1:1: scope: unsupported FROM item *ast.TODO\nquery.sql:5:1: unknown column \u0022week\u0022",
+        "error": "query.sql:1:1: scope: unsupported FROM item *ast.TODO",
         "queries": [
           {
             "name": "Series",
             "level": "Error",
             "findings": [
-              "Error: query.sql:1:1: scope: unsupported FROM item *ast.TODO\nquery.sql:5:1: unknown column \u0022week\u0022"
+              "Error: query.sql:1:1: scope: unsupported FROM item *ast.TODO"
             ]
           },
           {
             "name": "NewFunctions",
             "level": "Error",
             "findings": [
-              "Error: query.sql:1:1: scope: unsupported FROM item *ast.TODO\nquery.sql:5:1: unknown column \u0022week\u0022"
+              "Error: query.sql:1:1: scope: unsupported FROM item *ast.TODO"
             ]
           }
         ]
@@ -3348,20 +3368,20 @@
       "patched": {
         "status": "Error",
         "level": "Error",
-        "error": "query.sql:1:1: scope: unsupported FROM item *ast.TODO\nquery.sql:5:1: unknown column \u0022week\u0022",
+        "error": "query.sql:1:1: scope: unsupported FROM item *ast.TODO",
         "queries": [
           {
             "name": "Series",
             "level": "Error",
             "findings": [
-              "Error: query.sql:1:1: scope: unsupported FROM item *ast.TODO\nquery.sql:5:1: unknown column \u0022week\u0022"
+              "Error: query.sql:1:1: scope: unsupported FROM item *ast.TODO"
             ]
           },
           {
             "name": "NewFunctions",
             "level": "Error",
             "findings": [
-              "Error: query.sql:1:1: scope: unsupported FROM item *ast.TODO\nquery.sql:5:1: unknown column \u0022week\u0022"
+              "Error: query.sql:1:1: scope: unsupported FROM item *ast.TODO"
             ]
           }
         ]
@@ -4395,37 +4415,33 @@
     "schemaError": null,
     "builds": {
       "upstream": {
-        "status": "Error",
-        "level": "Error",
-        "error": "query.sql:1:1: expected ), got message",
+        "status": "Ok",
+        "level": "Ok",
+        "error": "",
         "queries": [
           {
             "name": "CreateLog",
-            "level": "Error",
-            "findings": [
-              "Error: query.sql:1:1: expected ), got message"
-            ]
+            "level": "Ok",
+            "findings": []
           }
         ]
       },
       "patched": {
-        "status": "Error",
-        "level": "Error",
-        "error": "query.sql:1:1: expected ), got message",
+        "status": "Ok",
+        "level": "Ok",
+        "error": "",
         "queries": [
           {
             "name": "CreateLog",
-            "level": "Error",
-            "findings": [
-              "Error: query.sql:1:1: expected ), got message"
-            ]
+            "level": "Ok",
+            "findings": []
           }
         ]
       }
     },
-    "plugin": "Skipped",
+    "plugin": "Ok",
     "pluginError": "",
-    "compile": "Skipped",
+    "compile": "Ok",
     "compileError": "",
     "oracle": {
       "CreateLog": {
@@ -5757,28 +5773,28 @@
     "builds": {
       "upstream": {
         "status": "Error",
-        "level": "Error",
-        "error": "query.sql:1:1: expected identifier for schema object name",
+        "level": "Dropped",
+        "error": "error parsing queries: no queries contained in paths query.sql",
         "queries": [
           {
             "name": "UpsertAuthor",
-            "level": "Error",
+            "level": "Dropped",
             "findings": [
-              "Error: query.sql:1:1: expected identifier for schema object name"
+              "Dropped: every statement is silently dropped (sqlc: no queries contained in paths)"
             ]
           }
         ]
       },
       "patched": {
         "status": "Error",
-        "level": "Error",
-        "error": "query.sql:1:1: expected identifier for schema object name",
+        "level": "Dropped",
+        "error": "error parsing queries: no queries contained in paths query.sql",
         "queries": [
           {
             "name": "UpsertAuthor",
-            "level": "Error",
+            "level": "Dropped",
             "findings": [
-              "Error: query.sql:1:1: expected identifier for schema object name"
+              "Dropped: every statement is silently dropped (sqlc: no queries contained in paths)"
             ]
           }
         ]
@@ -6304,37 +6320,33 @@
     "schemaError": null,
     "builds": {
       "upstream": {
-        "status": "Error",
-        "level": "Error",
-        "error": "query.sql:1:1: unexpected token: *",
+        "status": "Ok",
+        "level": "Ok",
+        "error": "",
         "queries": [
           {
             "name": "Commented",
-            "level": "Error",
-            "findings": [
-              "Error: query.sql:1:1: unexpected token: *"
-            ]
+            "level": "Ok",
+            "findings": []
           }
         ]
       },
       "patched": {
-        "status": "Error",
-        "level": "Error",
-        "error": "query.sql:1:1: unexpected token: *",
+        "status": "Ok",
+        "level": "Ok",
+        "error": "",
         "queries": [
           {
             "name": "Commented",
-            "level": "Error",
-            "findings": [
-              "Error: query.sql:1:1: unexpected token: *"
-            ]
+            "level": "Ok",
+            "findings": []
           }
         ]
       }
     },
-    "plugin": "Skipped",
+    "plugin": "Ok",
     "pluginError": "",
-    "compile": "Skipped",
+    "compile": "Ok",
     "compileError": "",
     "oracle": {
       "Commented": {
@@ -11587,20 +11599,20 @@
       "upstream": {
         "status": "Error",
         "level": "Error",
-        "error": "query.sql:1:1: unexpected token: query",
+        "error": "query.sql:6:1: scope: unsupported FROM item *ast.TODO",
         "queries": [
           {
             "name": "XmlAccess",
             "level": "Error",
             "findings": [
-              "Error: query.sql:1:1: unexpected token: query"
+              "Error: query.sql:6:1: scope: unsupported FROM item *ast.TODO"
             ]
           },
           {
             "name": "XmlNodes",
             "level": "Error",
             "findings": [
-              "Error: query.sql:1:1: unexpected token: query"
+              "Error: query.sql:6:1: scope: unsupported FROM item *ast.TODO"
             ]
           }
         ]
@@ -11608,20 +11620,20 @@
       "patched": {
         "status": "Error",
         "level": "Error",
-        "error": "query.sql:1:1: unexpected token: query",
+        "error": "query.sql:6:1: scope: unsupported FROM item *ast.TODO",
         "queries": [
           {
             "name": "XmlAccess",
             "level": "Error",
             "findings": [
-              "Error: query.sql:1:1: unexpected token: query"
+              "Error: query.sql:6:1: scope: unsupported FROM item *ast.TODO"
             ]
           },
           {
             "name": "XmlNodes",
             "level": "Error",
             "findings": [
-              "Error: query.sql:1:1: unexpected token: query"
+              "Error: query.sql:6:1: scope: unsupported FROM item *ast.TODO"
             ]
           }
         ]

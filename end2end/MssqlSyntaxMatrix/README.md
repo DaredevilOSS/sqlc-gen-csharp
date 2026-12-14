@@ -34,7 +34,7 @@ and one or more sqlc binaries:
 make mssql-syntax-matrix SQLC_UPSTREAM=/path/to/sqlc-main SQLC_PATCHED=/path/to/sqlc-patched
 # or directly
 dotnet run --project end2end/MssqlSyntaxMatrix -- \
-  --sqlc "upstream=/path/to/sqlc@sqlc main (3ad8b20)" \
+  --sqlc "upstream=/path/to/sqlc@sqlc main (1b37cde)" \
   --sqlc "patched=/path/to/sqlc@sqlc main + patches" \
   --compile [--filter select/]
 ```

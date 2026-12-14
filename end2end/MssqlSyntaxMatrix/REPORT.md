@@ -5,8 +5,8 @@ Every case in [`cases/`](cases) is run through each sqlc build, the C# plugin, a
 `sp_describe_undeclared_parameters` / `sp_describe_first_result_set`, which act as the oracle for what
 the parameter and result column types should be. See [README.md](README.md).
 
-- **upstream**: sqlc main (3ad8b20)
-- **patched**: sqlc main (3ad8b20) + scripts/sqlc-patches
+- **upstream**: sqlc main (1b37cde)
+- **patched**: sqlc main (1b37cde) + scripts/sqlc-patches
 
 | Legend | |
 |---|---|
@@ -21,15 +21,15 @@ the parameter and result column types should be. See [README.md](README.md).
 
 | | upstream | patched |
 |---|---|---|
-| ✅ Ok | 98 | 106 |
+| ✅ Ok | 100 | 109 |
 | 🟡 Minor | 17 | 18 |
-| 🟠 Mismatch | 38 | 34 |
-| 🕳️ Dropped | 9 | 8 |
-| ❌ Error | 24 | 21 |
-| 💥 Panic | 1 | 0 |
+| 🟠 Mismatch | 39 | 35 |
+| 🕳️ Dropped | 10 | 9 |
+| ❌ Error | 19 | 16 |
+| 💥 Panic | 2 | 0 |
 | **cases** | 187 | 187 |
 
-C# plugin (on **patched** output): 157/158 generate, 157/158 compile.
+C# plugin (on **patched** output): 161/162 generate, 161/162 compile.
 
 ## aggregate
 
@@ -46,7 +46,7 @@ C# plugin (on **patched** output): 157/158 generate, 157/158 compile.
 | Case | upstream | patched | plugin | compile | Notes |
 |---|---|---|---|---|---|
 | [copyfrom_identity_table](cases/annotations/copyfrom_identity_table.sql) `:copyfrom` into a table with an IDENTITY column | 💥 | ✅ | ✅ | ✅ |  |
-| [copyfrom_schema_scoped](cases/annotations/copyfrom_schema_scoped.sql) `:copyfrom` into a table in a user-defined schema | ❌ | ❌ | – | – | query.sql:1:1: expected ), got message |
+| [copyfrom_schema_scoped](cases/annotations/copyfrom_schema_scoped.sql) `:copyfrom` into a table in a user-defined schema | 💥 | ✅ | ✅ | ✅ |  |
 | [execlastid_output_identity](cases/annotations/execlastid_output_identity.sql) `:execlastid` via OUTPUT INSERTED.id on an IDENTITY column | ✅ | ✅ | ✅ | ✅ |  |
 | [execlastid_scope_identity](cases/annotations/execlastid_scope_identity.sql) `:execlastid` via SELECT SCOPE_IDENTITY() after the INSERT | 🟠 | 🟠 | ✅ | ✅ | 0 result columns, SQL Server returns 1 ((unnamed)) |
 | [execrows](cases/annotations/execrows.sql) `:execrows` on UPDATE and DELETE | ✅ | ✅ | ✅ | ✅ |  |
@@ -120,7 +120,7 @@ C# plugin (on **patched** output): 157/158 generate, 157/158 compile.
 | [cast_convert](cases/expressions/cast_convert.sql) CAST, CONVERT (with a style), TRY_CAST, TRY_CONVERT, PARSE and TRY_PARSE | 🟠 | 🟠 | ✅ | ✅ | parameter @text (nvarchar(4000)) is missing |
 | [coalesce_isnull_nullif](cases/expressions/coalesce_isnull_nullif.sql) COALESCE, ISNULL and NULLIF: result types, nullability, and parameter inference | 🟠 | 🟠 | ✅ | ✅ | column bio_or_empty has no type |
 | [concat_format](cases/expressions/concat_format.sql) CONCAT, CONCAT_WS, FORMAT, QUOTENAME, TRANSLATE | 🟠 | 🟠 | ✅ | ✅ | column label has no type |
-| [datetime_functions](cases/expressions/datetime_functions.sql) GETDATE, SYSDATETIME, SYSDATETIMEOFFSET, DATEADD, DATEDIFF, DATEDIFF_BIG, DATEPART, DATENAME, EOMONTH, DATEFROMPARTS, DATETRUNC | ❌ | ❌ | – | – | query.sql:1:1: unknown column "day" |
+| [datetime_functions](cases/expressions/datetime_functions.sql) GETDATE, SYSDATETIME, SYSDATETIMEOFFSET, DATEADD, DATEDIFF, DATEDIFF_BIG, DATEPART, DATENAME, EOMONTH, DATEFROMPARTS, DATETRUNC | 🟠 | 🟠 | ✅ | ✅ | parameter @days has no type (SQL Server: int) |
 | [greatest_least](cases/expressions/greatest_least.sql) GREATEST and LEAST (SQL Server 2022) | 🟠 | 🟠 | ✅ | ✅ | parameter @floor has no type (SQL Server: numeric(38,19)) |
 | [is_distinct_from](cases/expressions/is_distinct_from.sql) IS [NOT] DISTINCT FROM (SQL Server 2022) | 🟠 | 🟠 | ✅ | ✅ | parameter @bio (nvarchar(max)) is missing |
 | [math_functions](cases/expressions/math_functions.sql) ABS, ROUND, CEILING, FLOOR, POWER, SQRT, SIGN, PI, RAND | 🟠 | 🟠 | ✅ | ✅ | column abs_price has no type |
@@ -157,7 +157,7 @@ C# plugin (on **patched** output): 157/158 generate, 157/158 compile.
 | [multi_row_values](cases/insert/multi_row_values.sql) INSERT with several VALUES rows | ✅ | ✅ | ✅ | ✅ |  |
 | [output_inserted](cases/insert/output_inserted.sql) INSERT ... OUTPUT INSERTED.* / INSERTED.col returning rows | ✅ | ✅ | ✅ | ✅ |  |
 | [output_into_table_variable](cases/insert/output_into_table_variable.sql) OUTPUT ... INTO a table variable inside a multi-statement query | 🕳️ | 🕳️ | – | – | every statement is silently dropped (sqlc: no queries contained in paths) |
-| [schema_scoped](cases/insert/schema_scoped.sql) INSERT into a table in a user-defined schema | ❌ | ❌ | – | – | query.sql:1:1: expected ), got message |
+| [schema_scoped](cases/insert/schema_scoped.sql) INSERT into a table in a user-defined schema | ✅ | ✅ | ✅ | ✅ |  |
 | [values](cases/insert/values.sql) INSERT ... VALUES with parameters for every column | ✅ | ✅ | ✅ | ✅ |  |
 
 ## joins
@@ -198,7 +198,7 @@ C# plugin (on **patched** output): 157/158 generate, 157/158 compile.
 | Case | upstream | patched | plugin | compile | Notes |
 |---|---|---|---|---|---|
 | [merge_delete](cases/merge/merge_delete.sql) MERGE with WHEN NOT MATCHED BY SOURCE THEN DELETE | 🕳️ | 🕳️ | – | – | every statement is silently dropped (sqlc: no queries contained in paths) |
-| [merge_upsert](cases/merge/merge_upsert.sql) MERGE as an upsert, with OUTPUT $action | ❌ | ❌ | – | – | query.sql:1:1: expected identifier for schema object name |
+| [merge_upsert](cases/merge/merge_upsert.sql) MERGE as an upsert, with OUTPUT $action | 🕳️ | 🕳️ | – | – | every statement is silently dropped (sqlc: no queries contained in paths) |
 | [upsert_without_merge](cases/merge/upsert_without_merge.sql) The UPDATE-then-INSERT upsert pattern with @@ROWCOUNT | ✅ | ✅ | ✅ | ✅ |  |
 
 ## programmability
@@ -219,7 +219,7 @@ C# plugin (on **patched** output): 157/158 generate, 157/158 compile.
 | [alias_equals_syntax](cases/select/alias_equals_syntax.sql) T-SQL column alias written as alias = expression | ✅ | ✅ | ✅ | ✅ |  |
 | [between_params](cases/select/between_params.sql) BETWEEN with two parameters | ✅ | ✅ | ✅ | ✅ |  |
 | [case_expression](cases/select/case_expression.sql) Searched and simple CASE expressions | 🟠 | 🟠 | ✅ | ✅ | column band: sqlc varchar, SQL Server nvarchar(9) |
-| [comments](cases/select/comments.sql) Block comments, nested block comments and trailing line comments inside a query | ❌ | ❌ | – | – | query.sql:1:1: unexpected token: * |
+| [comments](cases/select/comments.sql) Block comments, nested block comments and trailing line comments inside a query | ✅ | ✅ | ✅ | ✅ |  |
 | [derived_table](cases/select/derived_table.sql) Derived table (subquery in FROM) with column aliases | ✅ | ✅ | ✅ | ✅ |  |
 | [distinct](cases/select/distinct.sql) SELECT DISTINCT | ✅ | ✅ | ✅ | ✅ |  |
 | [exists](cases/select/exists.sql) EXISTS / NOT EXISTS with a parameter inside the subquery | ✅ | ✅ | ✅ | ✅ |  |
@@ -321,7 +321,7 @@ C# plugin (on **patched** output): 157/158 generate, 157/158 compile.
 | Case | upstream | patched | plugin | compile | Notes |
 |---|---|---|---|---|---|
 | [for_xml](cases/xml/for_xml.sql) FOR XML PATH, including the string-concatenation idiom | 🟠 | 🟠 | ✅ | ✅ | 2 result columns, SQL Server returns 1 (XML_F52E2B61-18A1-11d1-B105-00805F49916B) |
-| [xml_methods](cases/xml/xml_methods.sql) XML column with the value(), query(), exist() and nodes() methods | ❌ | ❌ | – | – | query.sql:1:1: unexpected token: query |
+| [xml_methods](cases/xml/xml_methods.sql) XML column with the value(), query(), exist() and nodes() methods | ❌ | ❌ | – | – | query.sql:6:1: scope: unsupported FROM item *ast.TODO |
 
 ## Details
 
@@ -402,13 +402,14 @@ STRING_AGG with WITHIN GROUP
 
 `:copyfrom` into a table in a user-defined schema
 
-- **upstream** ❌
+- **upstream** 💥
   ```
-  query.sql:1:1: expected ), got message
-  ```
-- **patched** ❌
-  ```
-  query.sql:1:1: expected ), got message
+  panic: runtime error: invalid memory address or nil pointer dereference
+  github.com/sqlc-dev/sqlc/internal/sql/validate.validateCopyfrom({0x?, 0x?})
+  github.com/sqlc-dev/sqlc/internal/sql/validate.Cmd({0x?, 0x?}, {0x?, 0x?}, {0x?, 0x?})
+  github.com/sqlc-dev/sqlc/internal/compiler.(*Compiler).parseQueryCore(0x?, 0x?, {0x?, 0x?}, 0x?)
+  github.com/sqlc-dev/sqlc/internal/compiler.(*Compiler).parseQuery(0x?, {0x?, 0x?}, 0x?, {{0x?}})
+  github.com/sqlc-dev/sqlc/internal/compiler.(*Compiler).analyzeStatements.func1(...)
   ```
 
 ### annotations/execlastid_scope_identity
@@ -707,14 +708,30 @@ CONCAT, CONCAT_WS, FORMAT, QUOTENAME, TRANSLATE
 
 GETDATE, SYSDATETIME, SYSDATETIMEOFFSET, DATEADD, DATEDIFF, DATEDIFF_BIG, DATEPART, DATENAME, EOMONTH, DATEFROMPARTS, DATETRUNC
 
-- **upstream** ❌
-  ```
-  query.sql:1:1: unknown column "day"
-  ```
-- **patched** ❌
-  ```
-  query.sql:1:1: unknown column "day"
-  ```
+- **upstream** `DateFunctions` 🟠 parameter @days has no type (SQL Server: int)
+- **upstream** `DateFunctions` 🟠 parameter @until has no type (SQL Server: datetimeoffset(7))
+- **upstream** `DateFunctions` 🟠 column shifted has no type
+- **upstream** `DateFunctions` 🟠 column days_between has no type
+- **upstream** `DateFunctions` 🟠 column seconds_since has no type
+- **upstream** `DateFunctions` 🟠 column year_part has no type
+- **upstream** `DateFunctions` 🟠 column month_name has no type
+- **upstream** `DateFunctions` 🟠 column y has no type
+- **upstream** `DateFunctions` 🟠 column month_end has no type
+- **upstream** `DateFunctions` 🟠 column fixed_date has no type
+- **upstream** `DateFunctions` 🟠 column month_start has no type
+- **upstream** `DateFunctions` 🟡 column fixed_date: sqlc nullable, SQL Server NOT NULL
+- **patched** `DateFunctions` 🟠 parameter @days has no type (SQL Server: int)
+- **patched** `DateFunctions` 🟠 parameter @until has no type (SQL Server: datetimeoffset(7))
+- **patched** `DateFunctions` 🟠 column shifted has no type
+- **patched** `DateFunctions` 🟠 column days_between has no type
+- **patched** `DateFunctions` 🟠 column seconds_since has no type
+- **patched** `DateFunctions` 🟠 column year_part has no type
+- **patched** `DateFunctions` 🟠 column month_name has no type
+- **patched** `DateFunctions` 🟠 column y has no type
+- **patched** `DateFunctions` 🟠 column month_end has no type
+- **patched** `DateFunctions` 🟠 column fixed_date has no type
+- **patched** `DateFunctions` 🟠 column month_start has no type
+- **patched** `DateFunctions` 🟡 column fixed_date: sqlc nullable, SQL Server NOT NULL
 
 ### expressions/greatest_least
 
@@ -768,12 +785,10 @@ GENERATE_SERIES, DATE_BUCKET, TRIM ... FROM and STRING_ESCAPE (SQL Server 2022)
 - **upstream** ❌
   ```
   query.sql:1:1: scope: unsupported FROM item *ast.TODO
-  query.sql:5:1: unknown column "week"
   ```
 - **patched** ❌
   ```
   query.sql:1:1: scope: unsupported FROM item *ast.TODO
-  query.sql:5:1: unknown column "week"
   ```
 - SQL Server, `Series` parameters: Argument data type void type is invalid for argument 2 of generate_series function. Operand type clash: int is incompatible with void type The batch could not be analyzed because of compile errors.
 - SQL Server, `Series` result set: Argument data type void type is invalid for argument 2 of generate_series function. Operand type clash: int is incompatible with void type The batch could not be analyzed because of compile errors.
@@ -898,19 +913,6 @@ OUTPUT ... INTO a table variable inside a multi-statement query
 - **patched** 🕳️
   ```
   error parsing queries: no queries contained in paths query.sql
-  ```
-
-### insert/schema_scoped
-
-INSERT into a table in a user-defined schema
-
-- **upstream** ❌
-  ```
-  query.sql:1:1: expected ), got message
-  ```
-- **patched** ❌
-  ```
-  query.sql:1:1: expected ), got message
   ```
 
 ### joins/cross_apply
@@ -1074,13 +1076,13 @@ MERGE with WHEN NOT MATCHED BY SOURCE THEN DELETE
 
 MERGE as an upsert, with OUTPUT $action
 
-- **upstream** ❌
+- **upstream** 🕳️
   ```
-  query.sql:1:1: expected identifier for schema object name
+  error parsing queries: no queries contained in paths query.sql
   ```
-- **patched** ❌
+- **patched** 🕳️
   ```
-  query.sql:1:1: expected identifier for schema object name
+  error parsing queries: no queries contained in paths query.sql
   ```
 
 ### programmability/exec_procedure
@@ -1167,19 +1169,6 @@ Searched and simple CASE expressions
 
 - **upstream** `ListPriceBands` 🟠 column band: sqlc varchar, SQL Server nvarchar(9)
 - **patched** `ListPriceBands` 🟠 column band: sqlc varchar, SQL Server nvarchar(9)
-
-### select/comments
-
-Block comments, nested block comments and trailing line comments inside a query
-
-- **upstream** ❌
-  ```
-  query.sql:1:1: unexpected token: *
-  ```
-- **patched** ❌
-  ```
-  query.sql:1:1: unexpected token: *
-  ```
 
 ### select/function_on_parameter
 
@@ -1359,11 +1348,11 @@ XML column with the value(), query(), exist() and nodes() methods
 
 - **upstream** ❌
   ```
-  query.sql:1:1: unexpected token: query
+  query.sql:6:1: scope: unsupported FROM item *ast.TODO
   ```
 - **patched** ❌
   ```
-  query.sql:1:1: unexpected token: query
+  query.sql:6:1: scope: unsupported FROM item *ast.TODO
   ```
 - SQL Server, `XmlAccess` parameters: XQuery: Unable to resolve sql:variable('@status'). The variable must be declared as a scalar TSQL variable.
 - SQL Server, `XmlAccess` result set: XQuery: Unable to resolve sql:variable('@status'). The variable must be declared as a scalar TSQL variable.

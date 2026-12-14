@@ -1,16 +1,15 @@
 # SQL Server support: what is missing upstream
 
-Issue drafts derived from the [syntax matrix](REPORT.md) (sqlc `main` at `3ad8b20` and teesql `v1.1.0`, SQL Server 2022
-as the reference). Each one names the component, links the matrix cases that reproduce it and says what SQL Server
-answers. Parser attribution was checked by feeding the statements straight to `teesql/parser`: everything not listed
-under teesql parses fine there and is lost in sqlc.
+Issue drafts derived from the [syntax matrix](REPORT.md) (sqlc `main` at `1b37cde` and teesql `v1.2.0`, with SQL Server
+2022 as the reference). Each one names the component, links the matrix cases that reproduce it and says what SQL
+Server answers. The four parser issues reported against teesql `v1.1.0` are tracked separately below.
 
 | # | Component | Issue | Cases |
 |---|-----------|-------|-------|
 | P1 | sqlc (preprocess, compiler) | mssql macros, `sqlc.embed` on the core path, `:copyfrom` panic, `TRUNCATE`, case-insensitive `@name` | patches in [scripts/sqlc-patches](../../scripts/sqlc-patches) |
-| S1 | sqlc (engine/mssql) | statements the converter does not know are silently dropped; multi-statement queries | 9 |
-| S2 | sqlc (engine/mssql, analyzer) | FROM items: APPLY, table-valued functions, `VALUES`, `PIVOT`, TVPs | 9 |
-| S3 | sqlc (engine/mssql) | date parts (`DAY`, `WEEK`, ...) are read as column references | 2 |
+| S1 | sqlc (engine/mssql) | statements the converter does not know are silently dropped; multi-statement queries | 10 |
+| S2 | sqlc (engine/mssql, analyzer) | FROM items: APPLY, table-valued functions, `VALUES`, `PIVOT`, TVPs | 10 |
+| S3 | sqlc (analyzer) | date functions generate, but parameter and result types are missing | 1 |
 | S4 | sqlc (engine/mssql, catalog) | DDL: views, synonyms, computed columns, alias types, `sp_rename`, `dbo` schema | 5 |
 | S5 | sqlc (core analyzer, mssql dialect) | functions and expressions without a result type; `N''` and arithmetic types | 22 |
 | S6 | sqlc (core analyzer) | outer joins and `ROLLUP`/`CUBE` columns reported NOT NULL | 2 |
@@ -19,10 +18,6 @@ under teesql parses fine there and is lost in sqlc.
 | S9 | sqlc (engine/mssql) | statements must end with `;` (optional in T-SQL) | 1 |
 | S10 | sqlc (engine/mssql) | identifiers are lowercased (`[Author Id]` -> `author id`) | 1 |
 | S11 | sqlc (engine/mssql) | recursive CTEs | 1 |
-| T1 | teesql | `MERGE ... USING (VALUES ...) AS s (cols)` | 1 |
-| T2 | teesql | `MESSAGE` is treated as a reserved word | 2 |
-| T3 | teesql | nested block comments `/* /* */ */` | 1 |
-| T4 | teesql | the xml `.query()` method | 1 |
 
 ---
 
@@ -30,7 +25,8 @@ under teesql parses fine there and is lost in sqlc.
 The four commits in [scripts/sqlc-patches](../../scripts/sqlc-patches), each a candidate PR with sqlc endtoend tests:
 1. mssql dialect for `internal/sql/preprocess` (`sqlc.arg/narg/slice/embed` -> `@name`, `/*SLICE:x*/@x`, `t.*`),
    and `sqlc.embed` in `parseQueryCore` (affects every engine on the core analysis path). Cases: `macros/*`.
-2. `INSERT ... VALUES` without a FROM clause makes `validate.Cmd` panic for `:copyfrom`. Case: `annotations/copyfrom_identity_table`.
+2. `INSERT ... VALUES` without a FROM clause makes `validate.Cmd` panic for `:copyfrom`. Cases:
+   `annotations/copyfrom_identity_table` and `annotations/copyfrom_schema_scoped`.
 3. `TRUNCATE TABLE` is dropped. Case: `delete/truncate`.
 4. `@Name` / `@name` are one parameter in SQL Server. Case: `select/repeated_parameter`.
 
@@ -45,7 +41,7 @@ hits it: `SET NOCOUNT ON;` before a query, `DECLARE`, `SET IDENTITY_INSERT`, `EX
 - Cases: [batch/set_nocount_on](cases/batch/set_nocount_on.sql), [batch/declare_variables](cases/batch/declare_variables.sql),
   [batch/transaction_in_query](cases/batch/transaction_in_query.sql), [batch/try_catch_throw](cases/batch/try_catch_throw.sql),
   [insert/identity_insert](cases/insert/identity_insert.sql), [insert/output_into_table_variable](cases/insert/output_into_table_variable.sql),
-  [merge/merge_delete](cases/merge/merge_delete.sql), [merge/upsert_without_merge](cases/merge/upsert_without_merge.sql),
+  [merge/merge_delete](cases/merge/merge_delete.sql), [merge/merge_upsert](cases/merge/merge_upsert.sql), [merge/upsert_without_merge](cases/merge/upsert_without_merge.sql),
   [programmability/exec_procedure](cases/programmability/exec_procedure.sql)
 
 ## S2. FROM items the converter does not support (sqlc)
@@ -58,12 +54,14 @@ plugin can bind as `SqlDbType.Structured`).
   [programmability/multi_statement_table_function](cases/programmability/multi_statement_table_function.sql),
   [programmability/table_valued_parameter](cases/programmability/table_valued_parameter.sql),
   [select/table_value_constructor](cases/select/table_value_constructor.sql), [setops/pivot_unpivot](cases/setops/pivot_unpivot.sql),
-  [expressions/sql2022_functions](cases/expressions/sql2022_functions.sql) (`GENERATE_SERIES`)
+  [expressions/sql2022_functions](cases/expressions/sql2022_functions.sql) (`GENERATE_SERIES`),
+  [xml/xml_methods](cases/xml/xml_methods.sql) (`CROSS APPLY ... .nodes()`)
 
-## S3. Date parts are read as column references (sqlc)
-`DATEADD(DAY, @days, published_at)` fails with `unknown column "day"`; the same for `DATEDIFF`, `DATEDIFF_BIG`,
-`DATEPART`, `DATENAME`, `DATETRUNC`, `DATE_BUCKET`. The first argument is a keyword, not an expression.
-- Cases: [expressions/datetime_functions](cases/expressions/datetime_functions.sql), [expressions/sql2022_functions](cases/expressions/sql2022_functions.sql)
+## S3. Date function types are missing (sqlc)
+The updated pin no longer reports `unknown column "day"` or `unknown column "week"`. The date-functions case now
+generates and compiles, but sqlc omits the types of `@days` (SQL Server: `int`), `@until` (`datetimeoffset(7)`) and
+several result columns. The SQL Server 2022 functions case still fails on `GENERATE_SERIES` (S2).
+- Case: [expressions/datetime_functions](cases/expressions/datetime_functions.sql)
 
 ## S4. DDL the catalog does not understand (sqlc)
 - `CREATE VIEW` and `CREATE SYNONYM`: querying them fails (`relation "public"."author_books" ... no rows`).
@@ -122,18 +120,14 @@ matter to clients that map by name). Case: [select/quoted_aliases](cases/select/
 `WITH numbers (n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM numbers ...)` fails: the CTE is looked up as a table.
 Case: [cte/recursive_cte](cases/cte/recursive_cte.sql)
 
-The teesql tickets below are written out in full, ready to open, in [TEESQL_ISSUES.md](TEESQL_ISSUES.md).
+## Parser fixes shipped in teesql v1.2.0
 
-## T1. `MERGE ... USING (VALUES ...) AS source (cols)` (teesql)
-`expected identifier for schema object name`; `USING table AS source` parses.
-Case: [merge/merge_upsert](cases/merge/merge_upsert.sql)
+[teesql #68](https://github.com/sqlc-dev/teesql/pull/68) fixed all four parser bugs. The original reproductions are
+archived in [TEESQL_ISSUES.md](TEESQL_ISSUES.md). The current matrix distinguishes parser fixes from end-to-end support:
 
-## T2. `MESSAGE` is not a reserved word (teesql)
-`INSERT INTO t (message) ...` -> `expected ), got message`, `SELECT message FROM t` -> `unexpected token in expression`.
-Cases: [insert/schema_scoped](cases/insert/schema_scoped.sql), [annotations/copyfrom_schema_scoped](cases/annotations/copyfrom_schema_scoped.sql)
-
-## T3. Nested block comments (teesql)
-T-SQL nests block comments: `SELECT 1 /* a /* b */ c */;` -> `unexpected token: *`. Case: [select/comments](cases/select/comments.sql)
-
-## T4. The xml `.query()` method (teesql)
-`doc.query('/order/item')` -> `unexpected token: query` (`doc.value(...)` parses). Case: [xml/xml_methods](cases/xml/xml_methods.sql)
+| Parser issue | Current outcome |
+|--------------|-----------------|
+| [#64](https://github.com/sqlc-dev/teesql/issues/64) `MERGE ... USING (VALUES ...) AS source (cols)` | Parses, but sqlc still drops [merge/merge_upsert](cases/merge/merge_upsert.sql) (S1). |
+| [#65](https://github.com/sqlc-dev/teesql/issues/65) `MESSAGE` as an identifier | [insert/schema_scoped](cases/insert/schema_scoped.sql) passes with both builds. [annotations/copyfrom_schema_scoped](cases/annotations/copyfrom_schema_scoped.sql) passes with the patched build; unpatched sqlc still panics (P1). Both cases ran successfully against SQL Server 2022 with generated driver and Dapper code. |
+| [#66](https://github.com/sqlc-dev/teesql/issues/66) Nested block comments | [select/comments](cases/select/comments.sql) passes with both builds and ran successfully against SQL Server 2022 with generated driver and Dapper code. |
+| [#67](https://github.com/sqlc-dev/teesql/issues/67) XML `.query()` | Parses, but [xml/xml_methods](cases/xml/xml_methods.sql) still fails sqlc analysis on `CROSS APPLY` (S2). |
