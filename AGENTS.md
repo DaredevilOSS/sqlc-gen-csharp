@@ -59,7 +59,7 @@ architecture test in the same change and explain why.
   A driver that doesn't implement an interface fails at runtime with a wrapped `SystemException`, not at compile time.
 - **Drivers -> generated code**: drivers return C# source as strings / `MemberDeclarationSyntax`. Hooks return
   fragments (`ConnectionGenCommands`, `CommandGenCommands`, `GenCommand.WrapBlock`), never whole files.
-- **Opt-in contract**: every option that is off by default (e.g. `withCancellationToken`, `useProperSingularization`)
+- **Opt-in contract**: every option that is off by default (e.g. `useCancellationToken`, `useProperSingularization`)
   must leave generated output **byte-identical** when off. `sqlc diff` on the examples is the check.
 
 ### Code generation flow
@@ -165,6 +165,12 @@ CI fails if any of the generated artifacts above is stale (`sqlc diff`, `git dif
 **Repository**
 - `.env` is shared by docker-compose, the end-to-end tests and CI; `RepositoryTests` asserts it is consistent with
   `benchmark/.env`.
+- Cloud sessions: `.claude/hooks/session-start.sh` (only when `CLAUDE_CODE_REMOTE=true`) installs dotnet (version from
+  `global.json`), `sqlc` and mikefarah `yq`, and installs the WASI SDK + `wasi-experimental` workload in the background
+  (`.claude/hooks/ensure-wasm-toolchain.sh` waits for / finishes it; run it before `make setup-wasm-plugin`).
+  It also starts PostgreSQL + MySQL natively (`.claude/hooks/setup-test-databases.sh`, no Docker daemon in cloud sessions),
+  so `dotnet test ./end2end/EndToEndTests/EndToEndTests.csproj` works without docker-compose.
+  Tool versions live in `scripts/tool-versions.env`, shared with the CI workflows.
 - `make unit-tests` needs the process plugin published to `unit-tests/dist/` (`unit-tests/sqlc.yaml` uses
   `./dist/LocalRunner`); CI does `dotnet publish ../LocalRunner -c release --output dist/` from `unit-tests/`.
 - `benchmark/` has its own `sqlc.yaml` and committed `*SqlcImpl` generated projects; it is excluded from format/lint.
@@ -181,7 +187,7 @@ CI fails if any of the generated artifacts above is stale (`sqlc diff`, `git dif
 3. `make test-plugin` (needs Docker) - unit tests, regeneration, `dotnet build`, end-to-end tests.
 4. For changes that can affect the WASM build: `make setup-wasm-plugin && sqlc -f sqlc.ci.yaml diff`.
 5. `make dotnet-format` (CI lints the same scope: everything except `GeneratedProtobuf`, `examples`, `benchmark/*SqlcImpl`).
-6. PR label: `major` / `minor` / `patch`, or `skip-release` for non-release changes.
+6. PR label: `release:major` / `release:minor` / `release:patch`, or `skip-release` for non-release changes.
 
 **Add support for a DB type** - see `Drivers/AGENTS.md` ("Adding a type mapping").
 
@@ -214,17 +220,20 @@ CI fails if any of the generated artifacts above is stale (`sqlc diff`, `git dif
 | Option                        | Default                                                        | Notes |
 |-------------------------------|----------------------------------------------------------------|-------|
 | `targetFramework`             | `net8.0`                                                       | `netstandard2.0`, `netstandard2.1`, `net8.0`, `net9.0`, `net10.0` |
-| `overrideDriverVersion`       | `2.4.0` MySqlConnector, `8.0.6` Npgsql, `10.0.13` Microsoft.Data.Sqlite, `7.1.1` Microsoft.Data.SqlClient | constants in each driver |
+| `driverVersion`               | `2.4.0` MySqlConnector, `8.0.6` Npgsql, `10.0.13` Microsoft.Data.Sqlite, `7.1.1` Microsoft.Data.SqlClient | constants in each driver |
 | `generateCsproj`              | `true`                                                         | |
 | `namespaceName`               | output directory name                                          | |
 | `useDapper`                   | `false`                                                        | |
-| `overrideDapperVersion`       | `2.1.66`                                                       | `DbDriver.DefaultDapperVersion` |
+| `dapperVersion`               | `2.1.66`                                                       | `DbDriver.DefaultDapperVersion` |
 | `useCentralPackageManagement` | `false`                                                        | omits `Version=` in the generated csproj |
-| `withAsyncSuffix`             | `true`                                                         | |
-| `withCancellationToken`       | `false`                                                        | must be byte-identical when off |
+| `useAsyncSuffix`              | `true`                                                         | |
+| `useCancellationToken`        | `false`                                                        | must be byte-identical when off |
+| `useAsyncEnumerable`          | `false`                                                        | `:many` returns `IAsyncEnumerable<Row>`; not supported on `netstandard2.0` |
 | `useProperSingularization`    | `false`                                                        | renames models when on |
 | `overrides`                   | -                                                              | `Query:column` / `*:column`, see section 3 |
 | `debugRequest`                | `false`                                                        | internal: dumps the request; not allowed with WASM |
+
+**Renamed options:** `overrideDriverVersion` -> `driverVersion`, `overrideDapperVersion` -> `dapperVersion`, `withAsyncSuffix` -> `useAsyncSuffix`, `withCancellationToken` -> `useCancellationToken`. The old names are deprecated but still accepted; setting both spellings to different values is an error.
 
 ### Annotation support
 | Annotation / macro | PostgreSQL | MySQL | SQLite | Implementation |
@@ -259,7 +268,7 @@ make dotnet-format
 ```
 
 ### Release
-1. `release-assistant.yml` - every PR to `main` needs `major`/`minor`/`patch` or `skip-release`.
+1. `release-assistant.yml` - every PR to `main` needs `release:major`/`release:minor`/`release:patch` or `skip-release`.
 2. `gen-release-pr.yml` - after Build on `main`, aggregates labeled PRs, computes the version, regenerates README/quickstart with the wasm sha, opens a `release-prep` PR.
 3. `release.yml` - on merge of `release-prep`, tags, builds release notes from PR titles, uploads the wasm.
 

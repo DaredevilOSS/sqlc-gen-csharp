@@ -292,7 +292,7 @@ public sealed class MssqlDriver :
             .GetPackageReferences()
             .Merge(new Dictionary<string, string>
             {
-                { "Microsoft.Data.SqlClient", Options.OverrideDriverVersion != string.Empty ? Options.OverrideDriverVersion : DefaultSqlClientVersion }
+                { "Microsoft.Data.SqlClient", Options.DriverVersion != string.Empty ? Options.DriverVersion : DefaultSqlClientVersion }
             })
             .MergeIf(new Dictionary<string, string>
             {
