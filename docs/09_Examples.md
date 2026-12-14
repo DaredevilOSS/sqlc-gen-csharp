@@ -762,7 +762,7 @@ overrides:
 ```yaml
 useDapper: false
 useAsyncEnumerable: true
-withCancellationToken: true
+useCancellationToken: true
 targetFramework: net8.0
 generateCsproj: true
 namespaceName: MssqlAsyncEnumerableExampleGen
