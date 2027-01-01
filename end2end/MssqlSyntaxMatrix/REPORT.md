@@ -397,11 +397,11 @@ DECLARE / SET local variables before the final SELECT
 
 - **upstream** 🕳️
   ```
-  error parsing queries: no queries contained in paths /privatequery.sql
+  error parsing queries: no queries contained in paths query.sql
   ```
 - **patched** 🕳️
   ```
-  error parsing queries: no queries contained in paths /privatequery.sql
+  error parsing queries: no queries contained in paths query.sql
   ```
 
 ### batch/set_nocount_on
@@ -410,11 +410,11 @@ SET NOCOUNT ON in front of a query (a very common T-SQL habit)
 
 - **upstream** 🕳️
   ```
-  error parsing queries: no queries contained in paths /privatequery.sql
+  error parsing queries: no queries contained in paths query.sql
   ```
 - **patched** 🕳️
   ```
-  error parsing queries: no queries contained in paths /privatequery.sql
+  error parsing queries: no queries contained in paths query.sql
   ```
 
 ### batch/transaction_in_query
@@ -423,11 +423,11 @@ Explicit BEGIN TRAN / COMMIT inside a query
 
 - **upstream** 🕳️
   ```
-  error parsing queries: no queries contained in paths /privatequery.sql
+  error parsing queries: no queries contained in paths query.sql
   ```
 - **patched** 🕳️
   ```
-  error parsing queries: no queries contained in paths /privatequery.sql
+  error parsing queries: no queries contained in paths query.sql
   ```
 
 ### batch/try_catch_throw
@@ -436,11 +436,11 @@ TRY ... CATCH with THROW
 
 - **upstream** 🕳️
   ```
-  error parsing queries: no queries contained in paths /privatequery.sql
+  error parsing queries: no queries contained in paths query.sql
   ```
 - **patched** 🕳️
   ```
-  error parsing queries: no queries contained in paths /privatequery.sql
+  error parsing queries: no queries contained in paths query.sql
   ```
 
 ### cte/cte_with_dml
@@ -582,7 +582,7 @@ TRUNCATE TABLE
 
 - **upstream** 🕳️
   ```
-  error parsing queries: no queries contained in paths /privatequery.sql
+  error parsing queries: no queries contained in paths query.sql
   ```
 
 ### expressions/arithmetic
@@ -860,11 +860,11 @@ Explicit values for an IDENTITY column with SET IDENTITY_INSERT
 
 - **upstream** 🕳️
   ```
-  error parsing queries: no queries contained in paths /privatequery.sql
+  error parsing queries: no queries contained in paths query.sql
   ```
 - **patched** 🕳️
   ```
-  error parsing queries: no queries contained in paths /privatequery.sql
+  error parsing queries: no queries contained in paths query.sql
   ```
 
 ### insert/insert_select
@@ -880,11 +880,11 @@ OUTPUT ... INTO a table variable inside a multi-statement query
 
 - **upstream** 🕳️
   ```
-  error parsing queries: no queries contained in paths /privatequery.sql
+  error parsing queries: no queries contained in paths query.sql
   ```
 - **patched** 🕳️
   ```
-  error parsing queries: no queries contained in paths /privatequery.sql
+  error parsing queries: no queries contained in paths query.sql
   ```
 
 ### joins/cross_apply
@@ -1035,11 +1035,11 @@ MERGE with WHEN NOT MATCHED BY SOURCE THEN DELETE
 
 - **upstream** 🕳️
   ```
-  error parsing queries: no queries contained in paths /privatequery.sql
+  error parsing queries: no queries contained in paths query.sql
   ```
 - **patched** 🕳️
   ```
-  error parsing queries: no queries contained in paths /privatequery.sql
+  error parsing queries: no queries contained in paths query.sql
   ```
 - SQL Server, `SyncTags` parameters: Argument data type void type is invalid for argument 1 of string_split function. The batch could not be analyzed because of compile errors.
 - SQL Server, `SyncTags` result set: Argument data type void type is invalid for argument 1 of string_split function. The batch could not be analyzed because of compile errors.
@@ -1050,11 +1050,11 @@ MERGE as an upsert, with OUTPUT $action
 
 - **upstream** 🕳️
   ```
-  error parsing queries: no queries contained in paths /privatequery.sql
+  error parsing queries: no queries contained in paths query.sql
   ```
 - **patched** 🕳️
   ```
-  error parsing queries: no queries contained in paths /privatequery.sql
+  error parsing queries: no queries contained in paths query.sql
   ```
 
 ### programmability/exec_procedure
@@ -1063,11 +1063,11 @@ Calling a stored procedure with EXEC and named arguments
 
 - **upstream** 🕳️
   ```
-  error parsing queries: no queries contained in paths /privatequery.sql
+  error parsing queries: no queries contained in paths query.sql
   ```
 - **patched** 🕳️
   ```
-  error parsing queries: no queries contained in paths /privatequery.sql
+  error parsing queries: no queries contained in paths query.sql
   ```
 
 ### programmability/inline_table_function

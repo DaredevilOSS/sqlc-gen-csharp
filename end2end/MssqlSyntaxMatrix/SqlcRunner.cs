@@ -43,7 +43,7 @@ public static partial class SqlcRunner
         if (exitCode != 0)
         {
             result.Status = output.Contains("panic:") ? RunStatus.Panic : RunStatus.Error;
-            result.Error = Summarize(output.Replace(dir + Path.DirectorySeparatorChar, ""));
+            result.Error = Summarize(output);
             return result;
         }
 
@@ -116,7 +116,7 @@ public static partial class SqlcRunner
             """);
         var (exitCode, output) = await Exec(options.PluginBuild.Path, "-f sqlc.plugin.yaml generate", dir);
         result.PluginStatus = exitCode == 0 ? RunStatus.Ok : RunStatus.Error;
-        result.PluginError = exitCode == 0 ? "" : Summarize(output.Replace(dir + Path.DirectorySeparatorChar, ""));
+        result.PluginError = exitCode == 0 ? "" : Summarize(output);
         result.PluginOutputDir = exitCode == 0 ? Path.Combine(dir, "csharp") : null;
     }
 
@@ -126,6 +126,9 @@ public static partial class SqlcRunner
     // keeps the lines that explain a failure and drops stack traces
     private static string Summarize(string output)
     {
+        // a case's files live in a temp folder whose path differs per run and per OS (on macOS sqlc prints the
+        // resolved /private/var/... path of /var/...), so only the file name is kept
+        output = CaseFilePathRegex().Replace(output, "");
         var lines = output.Split('\n')
             .Select(l => l.TrimEnd())
             .Where(l => l.Length > 0 && !l.StartsWith('\t') && !l.StartsWith("   at ") && !l.StartsWith("goroutine ")
@@ -134,6 +137,9 @@ public static partial class SqlcRunner
         // goroutine traces carry addresses that change on every run
         return HexRegex().Replace(string.Join("\n", lines), "0x?");
     }
+
+    [GeneratedRegex(@"(?:[A-Za-z]:)?[/\\][^\s'""]*[/\\](?=(?:query|schema)\.sql\b|sqlc\.[a-z]+\.yaml\b)")]
+    private static partial Regex CaseFilePathRegex();
 
     [GeneratedRegex(@"0x[0-9a-fA-F]+\??")]
     private static partial Regex HexRegex();
