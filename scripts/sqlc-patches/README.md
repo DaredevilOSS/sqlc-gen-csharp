@@ -1,15 +1,16 @@
 # sqlc patches for SQL Server (mssql) support
 
 sqlc v1.32.0 is the first release with the mssql engine, but it is still missing a few things this plugin relies on.
-These patches apply on top of the sqlc release in [`SQLC_REF`](SQLC_REF) and are meant to be upstreamed:
+These patches apply on top of the sqlc release in [`SQLC_REF`](SQLC_REF) and are tracked upstream (sqlc doesn't accept pull requests, so they're offered through issues):
 
 1. `0001` - the mssql dialect for the query preprocessor (`sqlc.arg`, `sqlc.narg`, `sqlc.slice`, `sqlc.embed`
    become `@name` / `/*SLICE:name*/@name` / `table.*`) and `sqlc.embed` support in the core analysis path
    (which every engine on that path lacked). Without it, v1.32.0 leaves the macros in the SQL text as they are and
-   drops their parameters, and `sqlc.embed` fails with `unknown column`. Overlaps with sqlc-dev/sqlc#4687.
+   drops their parameters, and `sqlc.embed` fails with `unknown column`. Upstream: sqlc-dev/sqlc#4839 (overlaps #4687).
 2. `0002` - `TRUNCATE TABLE` (statements the converter does not know are silently dropped from the output).
-   Upstream: sqlc-dev/sqlc#4752.
-3. `0003` - parameter names are case-insensitive (`@Name` and `@name` are one parameter), as in SQL Server.
+   Upstream: sqlc-dev/sqlc#4840 (and #4752).
+3. `0003` - parameter names are case-insensitive (`@Name` and `@name` are one parameter), as in SQL Server. Only
+   needed once `0001` routes SQL Server through the preprocessor; part of sqlc-dev/sqlc#4839.
 
 The `:copyfrom` panic on `INSERT ... VALUES` that an earlier patch fixed is fixed upstream in v1.32.0.
 

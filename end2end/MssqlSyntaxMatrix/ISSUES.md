@@ -1,23 +1,26 @@
 # SQL Server support: what is missing upstream
 
-Issue drafts derived from the [syntax matrix](REPORT.md) (sqlc `v1.32.0` and teesql `v1.2.0`, with SQL Server
+Each item below is open upstream; the table links the sqlc issue. sqlc doesn't accept pull requests, so the patches in
+[scripts/sqlc-patches](../../scripts/sqlc-patches) are offered through those issues.
+
+Issues derived from the [syntax matrix](REPORT.md) (sqlc `v1.32.0` and teesql `v1.2.0`, with SQL Server
 2022 as the reference). Each one names the component, links the matrix cases that reproduce it and says what SQL
 Server answers. The four parser issues reported against teesql `v1.1.0` are tracked separately below.
 
-| # | Component | Issue | Cases |
-|---|-----------|-------|-------|
-| P1 | sqlc (preprocess, compiler) | mssql macros, `sqlc.embed` on the core path, `TRUNCATE`, case-insensitive `@name` | patches in [scripts/sqlc-patches](../../scripts/sqlc-patches) |
-| S1 | sqlc (engine/mssql) | statements the converter does not know are silently dropped; multi-statement queries | 10 |
-| S2 | sqlc (engine/mssql, analyzer) | FROM items: APPLY, table-valued functions, `VALUES`, `PIVOT`, TVPs | 10 |
-| S3 | sqlc (analyzer) | date functions generate, but parameter and result types are missing | 1 |
-| S4 | sqlc (engine/mssql, catalog) | DDL: views, synonyms, computed columns, alias types, `sp_rename`, `dbo` schema | 5 |
-| S5 | sqlc (core analyzer, mssql dialect) | functions and expressions without a result type; `N''` and arithmetic types | 22 |
-| S6 | sqlc (core analyzer) | outer joins and `ROLLUP`/`CUBE` columns reported NOT NULL | 2 |
-| S7 | sqlc (core analyzer) | parameters missing or untyped in some positions | 9 |
-| S8 | sqlc (core analyzer) | result shape of `FOR JSON` / `FOR XML` and multi-statement `:execlastid` | 3 |
-| S9 | sqlc (engine/mssql) | statements must end with `;` (optional in T-SQL) | 1 |
-| S10 | sqlc (engine/mssql) | identifiers are lowercased (`[Author Id]` -> `author id`) | 1 |
-| S11 | sqlc (engine/mssql) | recursive CTEs | 1 |
+| # | Component | Issue | Cases | Upstream |
+|---|-----------|-------|-------|----------|
+| P1 | sqlc (preprocess, compiler) | mssql macros, `sqlc.embed` on the core path, `TRUNCATE`, case-insensitive `@name` | patches in [scripts/sqlc-patches](../../scripts/sqlc-patches) | [#4839](https://github.com/sqlc-dev/sqlc/issues/4839), [#4840](https://github.com/sqlc-dev/sqlc/issues/4840) |
+| S1 | sqlc (engine/mssql) | statements the converter does not know are silently dropped; multi-statement queries | 10 | [#4841](https://github.com/sqlc-dev/sqlc/issues/4841) |
+| S2 | sqlc (engine/mssql, analyzer) | FROM items: APPLY, table-valued functions, `VALUES`, `PIVOT`, TVPs | 10 | [#4842](https://github.com/sqlc-dev/sqlc/issues/4842) |
+| S3 | sqlc (analyzer) | date functions generate, but parameter and result types are missing | 1 | [#4847](https://github.com/sqlc-dev/sqlc/issues/4847) |
+| S4 | sqlc (engine/mssql, catalog) | DDL: views, synonyms, computed columns, alias types, `sp_rename`, `dbo` schema | 5 | [#4843](https://github.com/sqlc-dev/sqlc/issues/4843) |
+| S5 | sqlc (core analyzer, mssql dialect) | functions and expressions without a result type; `N''` and arithmetic types | 22 | [#4844](https://github.com/sqlc-dev/sqlc/issues/4844) |
+| S6 | sqlc (core analyzer) | outer joins and `ROLLUP`/`CUBE` columns reported NOT NULL | 2 | [#4845](https://github.com/sqlc-dev/sqlc/issues/4845) |
+| S7 | sqlc (core analyzer) | parameters missing or untyped in some positions | 9 | [#4846](https://github.com/sqlc-dev/sqlc/issues/4846) |
+| S8 | sqlc (core analyzer) | result shape of `FOR JSON` / `FOR XML` and multi-statement `:execlastid` | 3 | [#4848](https://github.com/sqlc-dev/sqlc/issues/4848) |
+| S9 | sqlc (engine/mssql) | statements must end with `;` (optional in T-SQL) | 1 | [#4849](https://github.com/sqlc-dev/sqlc/issues/4849) |
+| S10 | sqlc (engine/mssql) | identifiers are lowercased (`[Author Id]` -> `author id`) | 1 | [#4850](https://github.com/sqlc-dev/sqlc/issues/4850) |
+| S11 | sqlc (engine/mssql) | recursive CTEs | 1 | [#4851](https://github.com/sqlc-dev/sqlc/issues/4851) |
 
 ---
 
