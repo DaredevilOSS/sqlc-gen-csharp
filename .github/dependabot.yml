@@ -11,10 +11,13 @@ updates:
         patterns: ["*"]
   - package-ecosystem: nuget
     # Only hand-written projects: generated csproj files (examples/, end2end/, benchmark/*SqlcImpl)
-    # must match plugin output, or `sqlc diff` fails in CI
+    # must match plugin output, or `sqlc diff` fails in CI.
+    # EndToEndScaffold is hand-written and references plugin projects, so it must get the same
+    # bumps (e.g. Microsoft.CodeAnalysis.CSharp) or restore fails with NU1605 (package downgrade).
     directories:
       - /*
       - /unit-tests/*
+      - /end2end/EndToEndScaffold
     labels:
       - skip-release
     schedule:
