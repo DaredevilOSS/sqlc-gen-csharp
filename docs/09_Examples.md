@@ -1,3 +1,5 @@
+/home/runner/work/sqlc-gen-csharp/sqlc-gen-csharp/docs/ExamplesDocGen/ExampleDocGen.csproj : warning NU1903: Package 'YamlDotNet' 16.3.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-r5w3-c3gf-w53h
+/home/runner/work/sqlc-gen-csharp/sqlc-gen-csharp/docs/ExamplesDocGen/ExampleDocGen.csproj : warning NU1903: Package 'YamlDotNet' 16.3.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-r5w3-c3gf-w53h
 # Examples
 <details>
 <summary>QuickStartPostgresDalGen</summary>

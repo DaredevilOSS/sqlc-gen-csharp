@@ -113,7 +113,7 @@ public class QuerySql : IDisposable
                                             LIMIT @limit
                                             OFFSET @offset";
     public readonly record struct ListAuthorsRow(long Id, string Name, string? Bio);
-    public readonly record struct ListAuthorsArgs(int Offset, int Limit);
+    public readonly record struct ListAuthorsArgs(int Limit, int Offset);
     public async Task<List<ListAuthorsRow>> ListAuthorsAsync(ListAuthorsArgs args)
     {
         if (this.Transaction == null)
@@ -123,8 +123,8 @@ public class QuerySql : IDisposable
                 using (var command = connection.CreateCommand())
                 {
                     command.CommandText = ListAuthorsSql;
-                    command.Parameters.AddWithValue("@offset", args.Offset);
                     command.Parameters.AddWithValue("@limit", args.Limit);
+                    command.Parameters.AddWithValue("@offset", args.Offset);
                     using (var reader = await command.ExecuteReaderAsync())
                     {
                         var result = new List<ListAuthorsRow>();
@@ -142,8 +142,8 @@ public class QuerySql : IDisposable
         {
             command.CommandText = ListAuthorsSql;
             command.Transaction = this.Transaction;
-            command.Parameters.AddWithValue("@offset", args.Offset);
             command.Parameters.AddWithValue("@limit", args.Limit);
+            command.Parameters.AddWithValue("@offset", args.Offset);
             using (var reader = await command.ExecuteReaderAsync())
             {
                 var result = new List<ListAuthorsRow>();

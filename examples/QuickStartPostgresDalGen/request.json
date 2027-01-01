@@ -1264,19 +1264,6 @@
                 }
               },
               {
-                "name": "attstattarget",
-                "notNull": true,
-                "length": 4,
-                "table": {
-                  "catalog": "pg_catalog",
-                  "schema": "pg_catalog",
-                  "name": "pg_attribute"
-                },
-                "type": {
-                  "name": "int4"
-                }
-              },
-              {
                 "name": "attlen",
                 "notNull": true,
                 "length": 2,
@@ -1303,19 +1290,6 @@
                 }
               },
               {
-                "name": "attndims",
-                "notNull": true,
-                "length": 4,
-                "table": {
-                  "catalog": "pg_catalog",
-                  "schema": "pg_catalog",
-                  "name": "pg_attribute"
-                },
-                "type": {
-                  "name": "int4"
-                }
-              },
-              {
                 "name": "attcacheoff",
                 "notNull": true,
                 "length": 4,
@@ -1339,6 +1313,19 @@
                 },
                 "type": {
                   "name": "int4"
+                }
+              },
+              {
+                "name": "attndims",
+                "notNull": true,
+                "length": 2,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_attribute"
+                },
+                "type": {
+                  "name": "int2"
                 }
               },
               {
@@ -1487,14 +1474,27 @@
               {
                 "name": "attinhcount",
                 "notNull": true,
-                "length": 4,
+                "length": 2,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_attribute"
                 },
                 "type": {
-                  "name": "int4"
+                  "name": "int2"
+                }
+              },
+              {
+                "name": "attstattarget",
+                "notNull": true,
+                "length": 2,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_attribute"
+                },
+                "type": {
+                  "name": "int2"
                 }
               },
               {
@@ -1513,15 +1513,16 @@
               {
                 "name": "attacl",
                 "isArray": true,
-                "length": -1,
+                "length": 16,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_attribute"
                 },
                 "type": {
-                  "name": "_aclitem"
-                }
+                  "name": "aclitem"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "attoptions",
@@ -1533,8 +1534,9 @@
                   "name": "pg_attribute"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "attfdwoptions",
@@ -1546,8 +1548,9 @@
                   "name": "pg_attribute"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "attmissingval",
@@ -1649,6 +1652,19 @@
                 }
               },
               {
+                "name": "oid",
+                "notNull": true,
+                "length": 4,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_auth_members"
+                },
+                "type": {
+                  "name": "oid"
+                }
+              },
+              {
                 "name": "roleid",
                 "notNull": true,
                 "length": 4,
@@ -1689,6 +1705,32 @@
               },
               {
                 "name": "admin_option",
+                "notNull": true,
+                "length": 1,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_auth_members"
+                },
+                "type": {
+                  "name": "bool"
+                }
+              },
+              {
+                "name": "inherit_option",
+                "notNull": true,
+                "length": 1,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_auth_members"
+                },
+                "type": {
+                  "name": "bool"
+                }
+              },
+              {
+                "name": "set_option",
                 "notNull": true,
                 "length": 1,
                 "table": {
@@ -2037,15 +2079,16 @@
               {
                 "name": "requires",
                 "isArray": true,
-                "length": -1,
+                "length": 64,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_available_extension_versions"
                 },
                 "type": {
-                  "name": "_name"
-                }
+                  "name": "name"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "comment",
@@ -2878,15 +2921,16 @@
               {
                 "name": "relacl",
                 "isArray": true,
-                "length": -1,
+                "length": 16,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_class"
                 },
                 "type": {
-                  "name": "_aclitem"
-                }
+                  "name": "aclitem"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "reloptions",
@@ -2898,8 +2942,9 @@
                   "name": "pg_class"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "relpartbound",
@@ -3117,6 +3162,18 @@
               },
               {
                 "name": "colliculocale",
+                "length": -1,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_collation"
+                },
+                "type": {
+                  "name": "text"
+                }
+              },
+              {
+                "name": "collicurules",
                 "length": -1,
                 "table": {
                   "catalog": "pg_catalog",
@@ -3470,14 +3527,14 @@
               {
                 "name": "coninhcount",
                 "notNull": true,
-                "length": 4,
+                "length": 2,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_constraint"
                 },
                 "type": {
-                  "name": "int4"
+                  "name": "int2"
                 }
               },
               {
@@ -3496,93 +3553,100 @@
               {
                 "name": "conkey",
                 "isArray": true,
-                "length": -1,
+                "length": 2,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_constraint"
                 },
                 "type": {
-                  "name": "_int2"
-                }
+                  "name": "int2"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "confkey",
                 "isArray": true,
-                "length": -1,
+                "length": 2,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_constraint"
                 },
                 "type": {
-                  "name": "_int2"
-                }
+                  "name": "int2"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "conpfeqop",
                 "isArray": true,
-                "length": -1,
+                "length": 4,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_constraint"
                 },
                 "type": {
-                  "name": "_oid"
-                }
+                  "name": "oid"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "conppeqop",
                 "isArray": true,
-                "length": -1,
+                "length": 4,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_constraint"
                 },
                 "type": {
-                  "name": "_oid"
-                }
+                  "name": "oid"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "conffeqop",
                 "isArray": true,
-                "length": -1,
+                "length": 4,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_constraint"
                 },
                 "type": {
-                  "name": "_oid"
-                }
+                  "name": "oid"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "confdelsetcols",
                 "isArray": true,
-                "length": -1,
+                "length": 2,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_constraint"
                 },
                 "type": {
-                  "name": "_int2"
-                }
+                  "name": "int2"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "conexclop",
                 "isArray": true,
-                "length": -1,
+                "length": 4,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_constraint"
                 },
                 "type": {
-                  "name": "_oid"
-                }
+                  "name": "oid"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "conbin",
@@ -4137,6 +4201,18 @@
                 }
               },
               {
+                "name": "daticurules",
+                "length": -1,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_database"
+                },
+                "type": {
+                  "name": "text"
+                }
+              },
+              {
                 "name": "datcollversion",
                 "length": -1,
                 "table": {
@@ -4151,15 +4227,16 @@
               {
                 "name": "datacl",
                 "isArray": true,
-                "length": -1,
+                "length": 16,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_database"
                 },
                 "type": {
-                  "name": "_aclitem"
-                }
+                  "name": "aclitem"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -4284,8 +4361,9 @@
                   "name": "pg_db_role_setting"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -4430,15 +4508,16 @@
                 "name": "defaclacl",
                 "notNull": true,
                 "isArray": true,
-                "length": -1,
+                "length": 16,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_default_acl"
                 },
                 "type": {
-                  "name": "_aclitem"
-                }
+                  "name": "aclitem"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -5071,8 +5150,9 @@
                   "name": "pg_event_trigger"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -5242,15 +5322,16 @@
               {
                 "name": "extconfig",
                 "isArray": true,
-                "length": -1,
+                "length": 4,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_extension"
                 },
                 "type": {
-                  "name": "_oid"
-                }
+                  "name": "oid"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "extcondition",
@@ -5262,8 +5343,9 @@
                   "name": "pg_extension"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -5513,15 +5595,16 @@
               {
                 "name": "fdwacl",
                 "isArray": true,
-                "length": -1,
+                "length": 16,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_foreign_data_wrapper"
                 },
                 "type": {
-                  "name": "_aclitem"
-                }
+                  "name": "aclitem"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "fdwoptions",
@@ -5533,8 +5616,9 @@
                   "name": "pg_foreign_data_wrapper"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -5702,15 +5786,16 @@
               {
                 "name": "srvacl",
                 "isArray": true,
-                "length": -1,
+                "length": 16,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_foreign_server"
                 },
                 "type": {
-                  "name": "_aclitem"
-                }
+                  "name": "aclitem"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "srvoptions",
@@ -5722,8 +5807,9 @@
                   "name": "pg_foreign_server"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -5848,8 +5934,9 @@
                   "name": "pg_foreign_table"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -5887,15 +5974,16 @@
               {
                 "name": "grolist",
                 "isArray": true,
-                "length": -1,
+                "length": 4,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_group"
                 },
                 "type": {
-                  "name": "_oid"
-                }
+                  "name": "oid"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -5906,6 +5994,30 @@
               "name": "pg_hba_file_rules"
             },
             "columns": [
+              {
+                "name": "rule_number",
+                "length": 4,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_hba_file_rules"
+                },
+                "type": {
+                  "name": "int4"
+                }
+              },
+              {
+                "name": "file_name",
+                "length": -1,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_hba_file_rules"
+                },
+                "type": {
+                  "name": "text"
+                }
+              },
               {
                 "name": "line_number",
                 "length": 4,
@@ -5940,8 +6052,9 @@
                   "name": "pg_hba_file_rules"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "user_name",
@@ -5953,8 +6066,9 @@
                   "name": "pg_hba_file_rules"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "address",
@@ -6002,8 +6116,9 @@
                   "name": "pg_hba_file_rules"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "error",
@@ -6026,6 +6141,30 @@
               "name": "pg_ident_file_mappings"
             },
             "columns": [
+              {
+                "name": "map_number",
+                "length": 4,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_ident_file_mappings"
+                },
+                "type": {
+                  "name": "int4"
+                }
+              },
+              {
+                "name": "file_name",
+                "length": -1,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_ident_file_mappings"
+                },
+                "type": {
+                  "name": "text"
+                }
+              },
               {
                 "name": "line_number",
                 "length": 4,
@@ -6371,7 +6510,6 @@
               {
                 "name": "indkey",
                 "notNull": true,
-                "isArray": true,
                 "length": -1,
                 "table": {
                   "catalog": "pg_catalog",
@@ -6385,7 +6523,6 @@
               {
                 "name": "indcollation",
                 "notNull": true,
-                "isArray": true,
                 "length": -1,
                 "table": {
                   "catalog": "pg_catalog",
@@ -6399,7 +6536,6 @@
               {
                 "name": "indclass",
                 "notNull": true,
-                "isArray": true,
                 "length": -1,
                 "table": {
                   "catalog": "pg_catalog",
@@ -6413,7 +6549,6 @@
               {
                 "name": "indoption",
                 "notNull": true,
-                "isArray": true,
                 "length": -1,
                 "table": {
                   "catalog": "pg_catalog",
@@ -6799,15 +6934,16 @@
                 "name": "initprivs",
                 "notNull": true,
                 "isArray": true,
-                "length": -1,
+                "length": 16,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_init_privs"
                 },
                 "type": {
-                  "name": "_aclitem"
-                }
+                  "name": "aclitem"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -7003,15 +7139,16 @@
               {
                 "name": "lanacl",
                 "isArray": true,
-                "length": -1,
+                "length": 16,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_language"
                 },
                 "type": {
-                  "name": "_aclitem"
-                }
+                  "name": "aclitem"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -7255,15 +7392,16 @@
               {
                 "name": "lomacl",
                 "isArray": true,
-                "length": -1,
+                "length": 16,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_largeobject_metadata"
                 },
                 "type": {
-                  "name": "_aclitem"
-                }
+                  "name": "aclitem"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -7688,15 +7826,16 @@
               {
                 "name": "nspacl",
                 "isArray": true,
-                "length": -1,
+                "length": 16,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_namespace"
                 },
                 "type": {
-                  "name": "_aclitem"
-                }
+                  "name": "aclitem"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -8452,15 +8591,16 @@
               {
                 "name": "paracl",
                 "isArray": true,
-                "length": -1,
+                "length": 16,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_parameter_acl"
                 },
                 "type": {
-                  "name": "_aclitem"
-                }
+                  "name": "aclitem"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -8604,7 +8744,6 @@
               {
                 "name": "partattrs",
                 "notNull": true,
-                "isArray": true,
                 "length": -1,
                 "table": {
                   "catalog": "pg_catalog",
@@ -8618,7 +8757,6 @@
               {
                 "name": "partclass",
                 "notNull": true,
-                "isArray": true,
                 "length": -1,
                 "table": {
                   "catalog": "pg_catalog",
@@ -8632,7 +8770,6 @@
               {
                 "name": "partcollation",
                 "notNull": true,
-                "isArray": true,
                 "length": -1,
                 "table": {
                   "catalog": "pg_catalog",
@@ -8715,15 +8852,16 @@
               {
                 "name": "roles",
                 "isArray": true,
-                "length": -1,
+                "length": 64,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_policies"
                 },
                 "type": {
-                  "name": "_name"
-                }
+                  "name": "name"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "cmd",
@@ -8917,15 +9055,16 @@
                 "name": "polroles",
                 "notNull": true,
                 "isArray": true,
-                "length": -1,
+                "length": 4,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_policy"
                 },
                 "type": {
-                  "name": "_oid"
-                }
+                  "name": "oid"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "polqual",
@@ -8999,15 +9138,30 @@
               {
                 "name": "parameter_types",
                 "isArray": true,
-                "length": -1,
+                "length": 4,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_prepared_statements"
                 },
                 "type": {
-                  "name": "_regtype"
-                }
+                  "name": "regtype"
+                },
+                "arrayDims": 1
+              },
+              {
+                "name": "result_types",
+                "isArray": true,
+                "length": 4,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_prepared_statements"
+                },
+                "type": {
+                  "name": "regtype"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "from_sql",
@@ -9451,7 +9605,6 @@
               {
                 "name": "proargtypes",
                 "notNull": true,
-                "isArray": true,
                 "length": -1,
                 "table": {
                   "catalog": "pg_catalog",
@@ -9465,28 +9618,30 @@
               {
                 "name": "proallargtypes",
                 "isArray": true,
-                "length": -1,
+                "length": 4,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_proc"
                 },
                 "type": {
-                  "name": "_oid"
-                }
+                  "name": "oid"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "proargmodes",
                 "isArray": true,
-                "length": -1,
+                "length": 1,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_proc"
                 },
                 "type": {
-                  "name": "_char"
-                }
+                  "name": "char"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "proargnames",
@@ -9498,8 +9653,9 @@
                   "name": "pg_proc"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "proargdefaults",
@@ -9516,15 +9672,16 @@
               {
                 "name": "protrftypes",
                 "isArray": true,
-                "length": -1,
+                "length": 4,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_proc"
                 },
                 "type": {
-                  "name": "_oid"
-                }
+                  "name": "oid"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "prosrc",
@@ -9573,21 +9730,23 @@
                   "name": "pg_proc"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "proacl",
                 "isArray": true,
-                "length": -1,
+                "length": 16,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_proc"
                 },
                 "type": {
-                  "name": "_aclitem"
-                }
+                  "name": "aclitem"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -10059,7 +10218,6 @@
               },
               {
                 "name": "prattrs",
-                "isArray": true,
                 "length": -1,
                 "table": {
                   "catalog": "pg_catalog",
@@ -10118,15 +10276,16 @@
               {
                 "name": "attnames",
                 "isArray": true,
-                "length": -1,
+                "length": 64,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_publication_tables"
                 },
                 "type": {
-                  "name": "_name"
-                }
+                  "name": "name"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "rowfilter",
@@ -10676,6 +10835,18 @@
                 "type": {
                   "name": "bool"
                 }
+              },
+              {
+                "name": "conflicting",
+                "length": 1,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_replication_slots"
+                },
+                "type": {
+                  "name": "bool"
+                }
               }
             ]
           },
@@ -11019,8 +11190,9 @@
                   "name": "pg_roles"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "oid",
@@ -11831,8 +12003,9 @@
                   "name": "pg_settings"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "boot_val",
@@ -12009,8 +12182,9 @@
                   "name": "pg_shadow"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -12867,6 +13041,18 @@
                 }
               },
               {
+                "name": "last_idx_scan",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_all_indexes"
+                },
+                "type": {
+                  "name": "timestamptz"
+                }
+              },
+              {
                 "name": "idx_tup_read",
                 "length": 8,
                 "table": {
@@ -12948,6 +13134,18 @@
                 }
               },
               {
+                "name": "last_seq_scan",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_all_tables"
+                },
+                "type": {
+                  "name": "timestamptz"
+                }
+              },
+              {
                 "name": "seq_tup_read",
                 "length": 8,
                 "table": {
@@ -12969,6 +13167,18 @@
                 },
                 "type": {
                   "name": "int8"
+                }
+              },
+              {
+                "name": "last_idx_scan",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_all_tables"
+                },
+                "type": {
+                  "name": "timestamptz"
                 }
               },
               {
@@ -13021,6 +13231,18 @@
               },
               {
                 "name": "n_tup_hot_upd",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_all_tables"
+                },
+                "type": {
+                  "name": "int8"
+                }
+              },
+              {
+                "name": "n_tup_newpage_upd",
                 "length": 8,
                 "table": {
                   "catalog": "pg_catalog",
@@ -13846,6 +14068,18 @@
                 "type": {
                   "name": "int8"
                 }
+              },
+              {
+                "name": "confl_active_logicalslot",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_database_conflicts"
+                },
+                "type": {
+                  "name": "int8"
+                }
               }
             ]
           },
@@ -13902,6 +14136,243 @@
                 },
                 "type": {
                   "name": "bool"
+                }
+              },
+              {
+                "name": "credentials_delegated",
+                "length": 1,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_gssapi"
+                },
+                "type": {
+                  "name": "bool"
+                }
+              }
+            ]
+          },
+          {
+            "rel": {
+              "catalog": "pg_catalog",
+              "schema": "pg_catalog",
+              "name": "pg_stat_io"
+            },
+            "columns": [
+              {
+                "name": "backend_type",
+                "length": -1,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_io"
+                },
+                "type": {
+                  "name": "text"
+                }
+              },
+              {
+                "name": "object",
+                "length": -1,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_io"
+                },
+                "type": {
+                  "name": "text"
+                }
+              },
+              {
+                "name": "context",
+                "length": -1,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_io"
+                },
+                "type": {
+                  "name": "text"
+                }
+              },
+              {
+                "name": "reads",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_io"
+                },
+                "type": {
+                  "name": "int8"
+                }
+              },
+              {
+                "name": "read_time",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_io"
+                },
+                "type": {
+                  "name": "float8"
+                }
+              },
+              {
+                "name": "writes",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_io"
+                },
+                "type": {
+                  "name": "int8"
+                }
+              },
+              {
+                "name": "write_time",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_io"
+                },
+                "type": {
+                  "name": "float8"
+                }
+              },
+              {
+                "name": "writebacks",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_io"
+                },
+                "type": {
+                  "name": "int8"
+                }
+              },
+              {
+                "name": "writeback_time",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_io"
+                },
+                "type": {
+                  "name": "float8"
+                }
+              },
+              {
+                "name": "extends",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_io"
+                },
+                "type": {
+                  "name": "int8"
+                }
+              },
+              {
+                "name": "extend_time",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_io"
+                },
+                "type": {
+                  "name": "float8"
+                }
+              },
+              {
+                "name": "op_bytes",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_io"
+                },
+                "type": {
+                  "name": "int8"
+                }
+              },
+              {
+                "name": "hits",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_io"
+                },
+                "type": {
+                  "name": "int8"
+                }
+              },
+              {
+                "name": "evictions",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_io"
+                },
+                "type": {
+                  "name": "int8"
+                }
+              },
+              {
+                "name": "reuses",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_io"
+                },
+                "type": {
+                  "name": "int8"
+                }
+              },
+              {
+                "name": "fsyncs",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_io"
+                },
+                "type": {
+                  "name": "int8"
+                }
+              },
+              {
+                "name": "fsync_time",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_io"
+                },
+                "type": {
+                  "name": "float8"
+                }
+              },
+              {
+                "name": "stats_reset",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_io"
+                },
+                "type": {
+                  "name": "timestamptz"
                 }
               }
             ]
@@ -15537,6 +16008,18 @@
                 }
               },
               {
+                "name": "leader_pid",
+                "length": 4,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_subscription"
+                },
+                "type": {
+                  "name": "int4"
+                }
+              },
+              {
                 "name": "relid",
                 "length": 4,
                 "table": {
@@ -15759,6 +16242,18 @@
                 }
               },
               {
+                "name": "last_idx_scan",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_sys_indexes"
+                },
+                "type": {
+                  "name": "timestamptz"
+                }
+              },
+              {
                 "name": "idx_tup_read",
                 "length": 8,
                 "table": {
@@ -15840,6 +16335,18 @@
                 }
               },
               {
+                "name": "last_seq_scan",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_sys_tables"
+                },
+                "type": {
+                  "name": "timestamptz"
+                }
+              },
+              {
                 "name": "seq_tup_read",
                 "length": 8,
                 "table": {
@@ -15861,6 +16368,18 @@
                 },
                 "type": {
                   "name": "int8"
+                }
+              },
+              {
+                "name": "last_idx_scan",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_sys_tables"
+                },
+                "type": {
+                  "name": "timestamptz"
                 }
               },
               {
@@ -15913,6 +16432,18 @@
               },
               {
                 "name": "n_tup_hot_upd",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_sys_tables"
+                },
+                "type": {
+                  "name": "int8"
+                }
+              },
+              {
+                "name": "n_tup_newpage_upd",
                 "length": 8,
                 "table": {
                   "catalog": "pg_catalog",
@@ -16230,6 +16761,18 @@
                 }
               },
               {
+                "name": "last_idx_scan",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_user_indexes"
+                },
+                "type": {
+                  "name": "timestamptz"
+                }
+              },
+              {
                 "name": "idx_tup_read",
                 "length": 8,
                 "table": {
@@ -16311,6 +16854,18 @@
                 }
               },
               {
+                "name": "last_seq_scan",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_user_tables"
+                },
+                "type": {
+                  "name": "timestamptz"
+                }
+              },
+              {
                 "name": "seq_tup_read",
                 "length": 8,
                 "table": {
@@ -16332,6 +16887,18 @@
                 },
                 "type": {
                   "name": "int8"
+                }
+              },
+              {
+                "name": "last_idx_scan",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_user_tables"
+                },
+                "type": {
+                  "name": "timestamptz"
                 }
               },
               {
@@ -16384,6 +16951,18 @@
               },
               {
                 "name": "n_tup_hot_upd",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_user_tables"
+                },
+                "type": {
+                  "name": "int8"
+                }
+              },
+              {
+                "name": "n_tup_newpage_upd",
                 "length": 8,
                 "table": {
                   "catalog": "pg_catalog",
@@ -16984,6 +17563,18 @@
                 "type": {
                   "name": "int8"
                 }
+              },
+              {
+                "name": "n_tup_newpage_upd",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_xact_all_tables"
+                },
+                "type": {
+                  "name": "int8"
+                }
               }
             ]
           },
@@ -17116,6 +17707,18 @@
               },
               {
                 "name": "n_tup_hot_upd",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_xact_sys_tables"
+                },
+                "type": {
+                  "name": "int8"
+                }
+              },
+              {
+                "name": "n_tup_newpage_upd",
                 "length": 8,
                 "table": {
                   "catalog": "pg_catalog",
@@ -17338,6 +17941,18 @@
               },
               {
                 "name": "n_tup_hot_upd",
+                "length": 8,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_stat_xact_user_tables"
+                },
+                "type": {
+                  "name": "int8"
+                }
+              },
+              {
+                "name": "n_tup_newpage_upd",
                 "length": 8,
                 "table": {
                   "catalog": "pg_catalog",
@@ -18620,67 +19235,72 @@
               {
                 "name": "stanumbers1",
                 "isArray": true,
-                "length": -1,
+                "length": 4,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_statistic"
                 },
                 "type": {
-                  "name": "_float4"
-                }
+                  "name": "float4"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "stanumbers2",
                 "isArray": true,
-                "length": -1,
+                "length": 4,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_statistic"
                 },
                 "type": {
-                  "name": "_float4"
-                }
+                  "name": "float4"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "stanumbers3",
                 "isArray": true,
-                "length": -1,
+                "length": 4,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_statistic"
                 },
                 "type": {
-                  "name": "_float4"
-                }
+                  "name": "float4"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "stanumbers4",
                 "isArray": true,
-                "length": -1,
+                "length": 4,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_statistic"
                 },
                 "type": {
-                  "name": "_float4"
-                }
+                  "name": "float4"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "stanumbers5",
                 "isArray": true,
-                "length": -1,
+                "length": 4,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_statistic"
                 },
                 "type": {
-                  "name": "_float4"
-                }
+                  "name": "float4"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "stavalues1",
@@ -18910,7 +19530,6 @@
               {
                 "name": "stxkeys",
                 "notNull": true,
-                "isArray": true,
                 "length": -1,
                 "table": {
                   "catalog": "pg_catalog",
@@ -18925,15 +19544,16 @@
                 "name": "stxkind",
                 "notNull": true,
                 "isArray": true,
-                "length": -1,
+                "length": 1,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_statistic_ext"
                 },
                 "type": {
-                  "name": "_char"
-                }
+                  "name": "char"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "stxexprs",
@@ -19106,8 +19726,9 @@
                   "name": "pg_statistic_ext_data"
                 },
                 "type": {
-                  "name": "_pg_statistic"
-                }
+                  "name": "pg_statistic"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -19217,15 +19838,16 @@
               {
                 "name": "most_common_freqs",
                 "isArray": true,
-                "length": -1,
+                "length": 4,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_stats"
                 },
                 "type": {
-                  "name": "_float4"
-                }
+                  "name": "float4"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "histogram_bounds",
@@ -19266,28 +19888,30 @@
               {
                 "name": "most_common_elem_freqs",
                 "isArray": true,
-                "length": -1,
+                "length": 4,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_stats"
                 },
                 "type": {
-                  "name": "_float4"
-                }
+                  "name": "float4"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "elem_count_histogram",
                 "isArray": true,
-                "length": -1,
+                "length": 4,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_stats"
                 },
                 "type": {
-                  "name": "_float4"
-                }
+                  "name": "float4"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -19361,15 +19985,16 @@
               {
                 "name": "attnames",
                 "isArray": true,
-                "length": -1,
+                "length": 64,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_stats_ext"
                 },
                 "type": {
-                  "name": "_name"
-                }
+                  "name": "name"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "exprs",
@@ -19381,21 +20006,23 @@
                   "name": "pg_stats_ext"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "kinds",
                 "isArray": true,
-                "length": -1,
+                "length": 1,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_stats_ext"
                 },
                 "type": {
-                  "name": "_char"
-                }
+                  "name": "char"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "inherited",
@@ -19443,47 +20070,51 @@
                   "name": "pg_stats_ext"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "most_common_val_nulls",
                 "isArray": true,
-                "length": -1,
+                "length": 1,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_stats_ext"
                 },
                 "type": {
-                  "name": "_bool"
-                }
+                  "name": "bool"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "most_common_freqs",
                 "isArray": true,
-                "length": -1,
+                "length": 8,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_stats_ext"
                 },
                 "type": {
-                  "name": "_float8"
-                }
+                  "name": "float8"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "most_common_base_freqs",
                 "isArray": true,
-                "length": -1,
+                "length": 8,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_stats_ext"
                 },
                 "type": {
-                  "name": "_float8"
-                }
+                  "name": "float8"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -19629,15 +20260,16 @@
               {
                 "name": "most_common_freqs",
                 "isArray": true,
-                "length": -1,
+                "length": 4,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_stats_ext_exprs"
                 },
                 "type": {
-                  "name": "_float4"
-                }
+                  "name": "float4"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "histogram_bounds",
@@ -19678,28 +20310,30 @@
               {
                 "name": "most_common_elem_freqs",
                 "isArray": true,
-                "length": -1,
+                "length": 4,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_stats_ext_exprs"
                 },
                 "type": {
-                  "name": "_float4"
-                }
+                  "name": "float4"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "elem_count_histogram",
                 "isArray": true,
-                "length": -1,
+                "length": 4,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_stats_ext_exprs"
                 },
                 "type": {
-                  "name": "_float4"
-                }
+                  "name": "float4"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -19889,7 +20523,7 @@
                   "name": "pg_subscription"
                 },
                 "type": {
-                  "name": "bool"
+                  "name": "char"
                 }
               },
               {
@@ -19907,6 +20541,32 @@
               },
               {
                 "name": "subdisableonerr",
+                "notNull": true,
+                "length": 1,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_subscription"
+                },
+                "type": {
+                  "name": "bool"
+                }
+              },
+              {
+                "name": "subpasswordrequired",
+                "notNull": true,
+                "length": 1,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_subscription"
+                },
+                "type": {
+                  "name": "bool"
+                }
+              },
+              {
+                "name": "subrunasowner",
                 "notNull": true,
                 "length": 1,
                 "table": {
@@ -19967,7 +20627,20 @@
                   "name": "pg_subscription"
                 },
                 "type": {
-                  "name": "_text"
+                  "name": "text"
+                },
+                "arrayDims": 1
+              },
+              {
+                "name": "suborigin",
+                "length": -1,
+                "table": {
+                  "catalog": "pg_catalog",
+                  "schema": "pg_catalog",
+                  "name": "pg_subscription"
+                },
+                "type": {
+                  "name": "text"
                 }
               }
             ]
@@ -20342,15 +21015,16 @@
               {
                 "name": "spcacl",
                 "isArray": true,
-                "length": -1,
+                "length": 16,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_tablespace"
                 },
                 "type": {
-                  "name": "_aclitem"
-                }
+                  "name": "aclitem"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "spcoptions",
@@ -20362,8 +21036,9 @@
                   "name": "pg_tablespace"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -20891,7 +21566,6 @@
               {
                 "name": "tgattr",
                 "notNull": true,
-                "isArray": true,
                 "length": -1,
                 "table": {
                   "catalog": "pg_catalog",
@@ -22240,15 +22914,16 @@
               {
                 "name": "typacl",
                 "isArray": true,
-                "length": -1,
+                "length": 16,
                 "table": {
                   "catalog": "pg_catalog",
                   "schema": "pg_catalog",
                   "name": "pg_type"
                 },
                 "type": {
-                  "name": "_aclitem"
-                }
+                  "name": "aclitem"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -22365,8 +23040,9 @@
                   "name": "pg_user"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -22504,8 +23180,9 @@
                   "name": "pg_user_mapping"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -22586,8 +23263,9 @@
                   "name": "pg_user_mappings"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -22694,8 +23372,9 @@
                   "name": "_pg_foreign_data_wrappers"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "foreign_data_wrapper_catalog",
@@ -22776,8 +23455,9 @@
                   "name": "_pg_foreign_servers"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "foreign_server_catalog",
@@ -22918,8 +23598,9 @@
                   "name": "_pg_foreign_table_columns"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               }
             ]
           },
@@ -22976,8 +23657,9 @@
                   "name": "_pg_foreign_tables"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "foreign_server_catalog",
@@ -23046,8 +23728,9 @@
                   "name": "_pg_user_mappings"
                 },
                 "type": {
-                  "name": "_text"
-                }
+                  "name": "text"
+                },
+                "arrayDims": 1
               },
               {
                 "name": "umuser",
@@ -32082,7 +32765,7 @@
       "filename": "query.sql"
     },
     {
-      "text": "SELECT id, name, bio \nFROM authors\nORDER BY name\nLIMIT $2\nOFFSET $1",
+      "text": "SELECT id, name, bio \nFROM authors\nORDER BY name\nLIMIT $1\nOFFSET $2",
       "name": "ListAuthors",
       "cmd": ":many",
       "columns": [
@@ -32126,7 +32809,7 @@
         {
           "number": 1,
           "column": {
-            "name": "offset",
+            "name": "limit",
             "notNull": true,
             "length": -1,
             "isNamedParam": true,
@@ -32138,7 +32821,7 @@
         {
           "number": 2,
           "column": {
-            "name": "limit",
+            "name": "offset",
             "notNull": true,
             "length": -1,
             "isNamedParam": true,
@@ -32906,6 +33589,6 @@
       "filename": "query.sql"
     }
   ],
-  "sqlc_version": "v1.30.0",
+  "sqlc_version": "v1.32.0",
   "plugin_options": "eyJnZW5lcmF0ZUNzcHJvaiI6dHJ1ZSwidGFyZ2V0RnJhbWV3b3JrIjoibmV0OC4wIiwibmFtZXNwYWNlTmFtZSI6IiIsInVzZURhcHBlciI6ZmFsc2UsIm92ZXJyaWRlcyI6bnVsbCwiZGVidWdSZXF1ZXN0IjpmYWxzZSwidXNlQ2VudHJhbFBhY2thZ2VNYW5hZ2VtZW50IjpmYWxzZSwidXNlQXN5bmNFbnVtZXJhYmxlIjpmYWxzZSwidXNlUHJvcGVyU2luZ3VsYXJpemF0aW9uIjpmYWxzZX0="
 }

@@ -97,7 +97,7 @@ public class QuerySql
                                             ORDER BY name
                                             LIMIT @limit OFFSET @offset";
     public readonly record struct ListAuthorsRow(int Id, string Name, string? Bio);
-    public readonly record struct ListAuthorsArgs(int Offset, int Limit);
+    public readonly record struct ListAuthorsArgs(int Limit, int Offset);
     public async IAsyncEnumerable<ListAuthorsRow> ListAuthorsAsync(ListAuthorsArgs args, [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
         if (this.Transaction == null)
@@ -107,8 +107,8 @@ public class QuerySql
                 await connection.OpenAsync(cancellationToken);
                 using (var command = new SqliteCommand(ListAuthorsSql, connection))
                 {
-                    command.Parameters.AddWithValue("@offset", args.Offset);
                     command.Parameters.AddWithValue("@limit", args.Limit);
+                    command.Parameters.AddWithValue("@offset", args.Offset);
                     using (var reader = await command.ExecuteReaderAsync(cancellationToken))
                     {
                         while (await reader.ReadAsync(cancellationToken))
@@ -131,8 +131,8 @@ public class QuerySql
         {
             command.CommandText = ListAuthorsSql;
             command.Transaction = this.Transaction;
-            command.Parameters.AddWithValue("@offset", args.Offset);
             command.Parameters.AddWithValue("@limit", args.Limit);
+            command.Parameters.AddWithValue("@offset", args.Offset);
             using (var reader = await command.ExecuteReaderAsync(cancellationToken))
             {
                 while (await reader.ReadAsync(cancellationToken))
