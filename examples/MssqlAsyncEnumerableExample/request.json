@@ -1220,6 +1220,6 @@
       "filename": "query.sql"
     }
   ],
-  "sqlc_version": "v1.31.1",
+  "sqlc_version": "v1.32.0",
   "plugin_options": "eyJnZW5lcmF0ZUNzcHJvaiI6dHJ1ZSwidGFyZ2V0RnJhbWV3b3JrIjoibmV0OC4wIiwibmFtZXNwYWNlTmFtZSI6Ik1zc3FsQXN5bmNFbnVtZXJhYmxlRXhhbXBsZUdlbiIsInVzZURhcHBlciI6ZmFsc2UsIm92ZXJyaWRlcyI6bnVsbCwiZGVidWdSZXF1ZXN0IjpmYWxzZSwidXNlQ2VudHJhbFBhY2thZ2VNYW5hZ2VtZW50IjpmYWxzZSwidXNlQ2FuY2VsbGF0aW9uVG9rZW4iOnRydWUsInVzZUFzeW5jRW51bWVyYWJsZSI6dHJ1ZSwidXNlUHJvcGVyU2luZ3VsYXJpemF0aW9uIjpmYWxzZX0="
 }

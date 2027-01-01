@@ -1,12 +1,12 @@
 # SQL Server support: what is missing upstream
 
-Issue drafts derived from the [syntax matrix](REPORT.md) (sqlc `main` at `1b37cde` and teesql `v1.2.0`, with SQL Server
+Issue drafts derived from the [syntax matrix](REPORT.md) (sqlc `v1.32.0` and teesql `v1.2.0`, with SQL Server
 2022 as the reference). Each one names the component, links the matrix cases that reproduce it and says what SQL
 Server answers. The four parser issues reported against teesql `v1.1.0` are tracked separately below.
 
 | # | Component | Issue | Cases |
 |---|-----------|-------|-------|
-| P1 | sqlc (preprocess, compiler) | mssql macros, `sqlc.embed` on the core path, `:copyfrom` panic, `TRUNCATE`, case-insensitive `@name` | patches in [scripts/sqlc-patches](../../scripts/sqlc-patches) |
+| P1 | sqlc (preprocess, compiler) | mssql macros, `sqlc.embed` on the core path, `TRUNCATE`, case-insensitive `@name` | patches in [scripts/sqlc-patches](../../scripts/sqlc-patches) |
 | S1 | sqlc (engine/mssql) | statements the converter does not know are silently dropped; multi-statement queries | 10 |
 | S2 | sqlc (engine/mssql, analyzer) | FROM items: APPLY, table-valued functions, `VALUES`, `PIVOT`, TVPs | 10 |
 | S3 | sqlc (analyzer) | date functions generate, but parameter and result types are missing | 1 |
@@ -22,13 +22,11 @@ Server answers. The four parser issues reported against teesql `v1.1.0` are trac
 ---
 
 ## P1. Upstream the patches this plugin depends on (sqlc)
-The four commits in [scripts/sqlc-patches](../../scripts/sqlc-patches), each a candidate PR with sqlc endtoend tests:
+The three commits in [scripts/sqlc-patches](../../scripts/sqlc-patches), each a candidate PR with sqlc endtoend tests:
 1. mssql dialect for `internal/sql/preprocess` (`sqlc.arg/narg/slice/embed` -> `@name`, `/*SLICE:x*/@x`, `t.*`),
    and `sqlc.embed` in `parseQueryCore` (affects every engine on the core analysis path). Cases: `macros/*`.
-2. `INSERT ... VALUES` without a FROM clause makes `validate.Cmd` panic for `:copyfrom`. Cases:
-   `annotations/copyfrom_identity_table` and `annotations/copyfrom_schema_scoped`.
-3. `TRUNCATE TABLE` is dropped. Case: `delete/truncate`.
-4. `@Name` / `@name` are one parameter in SQL Server. Case: `select/repeated_parameter`.
+2. `TRUNCATE TABLE` is dropped. Case: `delete/truncate`.
+3. `@Name` / `@name` are one parameter in SQL Server. Case: `select/repeated_parameter`.
 
 ## S1. Unknown statements are silently dropped; multi-statement queries (sqlc)
 `internal/engine/mssql/parse.go` skips any statement that converts to `ast.TODO`. With one statement the query file
@@ -122,12 +120,11 @@ Case: [cte/recursive_cte](cases/cte/recursive_cte.sql)
 
 ## Parser fixes shipped in teesql v1.2.0
 
-[teesql #68](https://github.com/sqlc-dev/teesql/pull/68) fixed all four parser bugs. The original reproductions are
-archived in [TEESQL_ISSUES.md](TEESQL_ISSUES.md). The current matrix distinguishes parser fixes from end-to-end support:
+[teesql #68](https://github.com/sqlc-dev/teesql/pull/68) fixed all four parser bugs. The current matrix distinguishes parser fixes from end-to-end support:
 
 | Parser issue | Current outcome |
 |--------------|-----------------|
 | [#64](https://github.com/sqlc-dev/teesql/issues/64) `MERGE ... USING (VALUES ...) AS source (cols)` | Parses, but sqlc still drops [merge/merge_upsert](cases/merge/merge_upsert.sql) (S1). |
-| [#65](https://github.com/sqlc-dev/teesql/issues/65) `MESSAGE` as an identifier | [insert/schema_scoped](cases/insert/schema_scoped.sql) passes with both builds. [annotations/copyfrom_schema_scoped](cases/annotations/copyfrom_schema_scoped.sql) passes with the patched build; unpatched sqlc still panics (P1). Both cases ran successfully against SQL Server 2022 with generated driver and Dapper code. |
+| [#65](https://github.com/sqlc-dev/teesql/issues/65) `MESSAGE` as an identifier | [insert/schema_scoped](cases/insert/schema_scoped.sql) passes with both builds. [annotations/copyfrom_schema_scoped](cases/annotations/copyfrom_schema_scoped.sql) passes with both builds (the `:copyfrom` panic was fixed in sqlc v1.32.0). Both cases ran successfully against SQL Server 2022 with generated driver and Dapper code. |
 | [#66](https://github.com/sqlc-dev/teesql/issues/66) Nested block comments | [select/comments](cases/select/comments.sql) passes with both builds and ran successfully against SQL Server 2022 with generated driver and Dapper code. |
 | [#67](https://github.com/sqlc-dev/teesql/issues/67) XML `.query()` | Parses, but [xml/xml_methods](cases/xml/xml_methods.sql) still fails sqlc analysis on `CROSS APPLY` (S2). |

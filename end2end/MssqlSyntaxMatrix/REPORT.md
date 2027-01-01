@@ -5,8 +5,8 @@ Every case in [`cases/`](cases) is run through each sqlc build, the C# plugin, a
 `sp_describe_undeclared_parameters` / `sp_describe_first_result_set`, which act as the oracle for what
 the parameter and result column types should be. See [README.md](README.md).
 
-- **upstream**: sqlc main (1b37cde)
-- **patched**: sqlc main (1b37cde) + scripts/sqlc-patches
+- **upstream**: sqlc v1.32.0
+- **patched**: sqlc v1.32.0 + scripts/sqlc-patches
 
 | Legend | |
 |---|---|
@@ -21,12 +21,12 @@ the parameter and result column types should be. See [README.md](README.md).
 
 | | upstream | patched |
 |---|---|---|
-| ✅ Ok | 100 | 109 |
+| ✅ Ok | 102 | 109 |
 | 🟡 Minor | 17 | 18 |
 | 🟠 Mismatch | 39 | 35 |
 | 🕳️ Dropped | 10 | 9 |
 | ❌ Error | 19 | 16 |
-| 💥 Panic | 2 | 0 |
+| 💥 Panic | 0 | 0 |
 | **cases** | 187 | 187 |
 
 C# plugin (on **patched** output): 161/162 generate, 161/162 compile.
@@ -45,8 +45,8 @@ C# plugin (on **patched** output): 161/162 generate, 161/162 compile.
 
 | Case | upstream | patched | plugin | compile | Notes |
 |---|---|---|---|---|---|
-| [copyfrom_identity_table](cases/annotations/copyfrom_identity_table.sql) `:copyfrom` into a table with an IDENTITY column | 💥 | ✅ | ✅ | ✅ |  |
-| [copyfrom_schema_scoped](cases/annotations/copyfrom_schema_scoped.sql) `:copyfrom` into a table in a user-defined schema | 💥 | ✅ | ✅ | ✅ |  |
+| [copyfrom_identity_table](cases/annotations/copyfrom_identity_table.sql) `:copyfrom` into a table with an IDENTITY column | ✅ | ✅ | ✅ | ✅ |  |
+| [copyfrom_schema_scoped](cases/annotations/copyfrom_schema_scoped.sql) `:copyfrom` into a table in a user-defined schema | ✅ | ✅ | ✅ | ✅ |  |
 | [execlastid_output_identity](cases/annotations/execlastid_output_identity.sql) `:execlastid` via OUTPUT INSERTED.id on an IDENTITY column | ✅ | ✅ | ✅ | ✅ |  |
 | [execlastid_scope_identity](cases/annotations/execlastid_scope_identity.sql) `:execlastid` via SELECT SCOPE_IDENTITY() after the INSERT | 🟠 | 🟠 | ✅ | ✅ | 0 result columns, SQL Server returns 1 ((unnamed)) |
 | [execrows](cases/annotations/execrows.sql) `:execrows` on UPDATE and DELETE | ✅ | ✅ | ✅ | ✅ |  |
@@ -384,34 +384,6 @@ STRING_AGG with WITHIN GROUP
 - **upstream** `TitlesPerAuthor` 🟠 column titles has no type
 - **patched** `TitlesPerAuthor` 🟠 column titles has no type
 
-### annotations/copyfrom_identity_table
-
-`:copyfrom` into a table with an IDENTITY column
-
-- **upstream** 💥
-  ```
-  panic: runtime error: invalid memory address or nil pointer dereference
-  github.com/sqlc-dev/sqlc/internal/sql/validate.validateCopyfrom({0x?, 0x?})
-  github.com/sqlc-dev/sqlc/internal/sql/validate.Cmd({0x?, 0x?}, {0x?, 0x?}, {0x?, 0x?})
-  github.com/sqlc-dev/sqlc/internal/compiler.(*Compiler).parseQueryCore(0x?, 0x?, {0x?, 0x?}, 0x?)
-  github.com/sqlc-dev/sqlc/internal/compiler.(*Compiler).parseQuery(0x?, {0x?, 0x?}, 0x?, {{0x?}})
-  github.com/sqlc-dev/sqlc/internal/compiler.(*Compiler).analyzeStatements.func1(...)
-  ```
-
-### annotations/copyfrom_schema_scoped
-
-`:copyfrom` into a table in a user-defined schema
-
-- **upstream** 💥
-  ```
-  panic: runtime error: invalid memory address or nil pointer dereference
-  github.com/sqlc-dev/sqlc/internal/sql/validate.validateCopyfrom({0x?, 0x?})
-  github.com/sqlc-dev/sqlc/internal/sql/validate.Cmd({0x?, 0x?}, {0x?, 0x?}, {0x?, 0x?})
-  github.com/sqlc-dev/sqlc/internal/compiler.(*Compiler).parseQueryCore(0x?, 0x?, {0x?, 0x?}, 0x?)
-  github.com/sqlc-dev/sqlc/internal/compiler.(*Compiler).parseQuery(0x?, {0x?, 0x?}, 0x?, {{0x?}})
-  github.com/sqlc-dev/sqlc/internal/compiler.(*Compiler).analyzeStatements.func1(...)
-  ```
-
 ### annotations/execlastid_scope_identity
 
 `:execlastid` via SELECT SCOPE_IDENTITY() after the INSERT
@@ -425,11 +397,11 @@ DECLARE / SET local variables before the final SELECT
 
 - **upstream** 🕳️
   ```
-  error parsing queries: no queries contained in paths query.sql
+  error parsing queries: no queries contained in paths /privatequery.sql
   ```
 - **patched** 🕳️
   ```
-  error parsing queries: no queries contained in paths query.sql
+  error parsing queries: no queries contained in paths /privatequery.sql
   ```
 
 ### batch/set_nocount_on
@@ -438,11 +410,11 @@ SET NOCOUNT ON in front of a query (a very common T-SQL habit)
 
 - **upstream** 🕳️
   ```
-  error parsing queries: no queries contained in paths query.sql
+  error parsing queries: no queries contained in paths /privatequery.sql
   ```
 - **patched** 🕳️
   ```
-  error parsing queries: no queries contained in paths query.sql
+  error parsing queries: no queries contained in paths /privatequery.sql
   ```
 
 ### batch/transaction_in_query
@@ -451,11 +423,11 @@ Explicit BEGIN TRAN / COMMIT inside a query
 
 - **upstream** 🕳️
   ```
-  error parsing queries: no queries contained in paths query.sql
+  error parsing queries: no queries contained in paths /privatequery.sql
   ```
 - **patched** 🕳️
   ```
-  error parsing queries: no queries contained in paths query.sql
+  error parsing queries: no queries contained in paths /privatequery.sql
   ```
 
 ### batch/try_catch_throw
@@ -464,11 +436,11 @@ TRY ... CATCH with THROW
 
 - **upstream** 🕳️
   ```
-  error parsing queries: no queries contained in paths query.sql
+  error parsing queries: no queries contained in paths /privatequery.sql
   ```
 - **patched** 🕳️
   ```
-  error parsing queries: no queries contained in paths query.sql
+  error parsing queries: no queries contained in paths /privatequery.sql
   ```
 
 ### cte/cte_with_dml
@@ -610,7 +582,7 @@ TRUNCATE TABLE
 
 - **upstream** 🕳️
   ```
-  error parsing queries: no queries contained in paths query.sql
+  error parsing queries: no queries contained in paths /privatequery.sql
   ```
 
 ### expressions/arithmetic
@@ -888,11 +860,11 @@ Explicit values for an IDENTITY column with SET IDENTITY_INSERT
 
 - **upstream** 🕳️
   ```
-  error parsing queries: no queries contained in paths query.sql
+  error parsing queries: no queries contained in paths /privatequery.sql
   ```
 - **patched** 🕳️
   ```
-  error parsing queries: no queries contained in paths query.sql
+  error parsing queries: no queries contained in paths /privatequery.sql
   ```
 
 ### insert/insert_select
@@ -908,11 +880,11 @@ OUTPUT ... INTO a table variable inside a multi-statement query
 
 - **upstream** 🕳️
   ```
-  error parsing queries: no queries contained in paths query.sql
+  error parsing queries: no queries contained in paths /privatequery.sql
   ```
 - **patched** 🕳️
   ```
-  error parsing queries: no queries contained in paths query.sql
+  error parsing queries: no queries contained in paths /privatequery.sql
   ```
 
 ### joins/cross_apply
@@ -1063,11 +1035,11 @@ MERGE with WHEN NOT MATCHED BY SOURCE THEN DELETE
 
 - **upstream** 🕳️
   ```
-  error parsing queries: no queries contained in paths query.sql
+  error parsing queries: no queries contained in paths /privatequery.sql
   ```
 - **patched** 🕳️
   ```
-  error parsing queries: no queries contained in paths query.sql
+  error parsing queries: no queries contained in paths /privatequery.sql
   ```
 - SQL Server, `SyncTags` parameters: Argument data type void type is invalid for argument 1 of string_split function. The batch could not be analyzed because of compile errors.
 - SQL Server, `SyncTags` result set: Argument data type void type is invalid for argument 1 of string_split function. The batch could not be analyzed because of compile errors.
@@ -1078,11 +1050,11 @@ MERGE as an upsert, with OUTPUT $action
 
 - **upstream** 🕳️
   ```
-  error parsing queries: no queries contained in paths query.sql
+  error parsing queries: no queries contained in paths /privatequery.sql
   ```
 - **patched** 🕳️
   ```
-  error parsing queries: no queries contained in paths query.sql
+  error parsing queries: no queries contained in paths /privatequery.sql
   ```
 
 ### programmability/exec_procedure
@@ -1091,11 +1063,11 @@ Calling a stored procedure with EXEC and named arguments
 
 - **upstream** 🕳️
   ```
-  error parsing queries: no queries contained in paths query.sql
+  error parsing queries: no queries contained in paths /privatequery.sql
   ```
 - **patched** 🕳️
   ```
-  error parsing queries: no queries contained in paths query.sql
+  error parsing queries: no queries contained in paths /privatequery.sql
   ```
 
 ### programmability/inline_table_function

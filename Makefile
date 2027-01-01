@@ -27,7 +27,7 @@ sqlc-generate-requests: dotnet-publish-process
 sqlc-generate: sync-sqlc-options dotnet-publish-process sqlc-generate-requests
 	SQLCCACHE=./; sqlc -f sqlc.local.generated.yaml generate
 
-# SQL Server (experimental): needs sqlc main with scripts/sqlc-patches applied, see scripts/sqlc-patches/README.md
+# SQL Server (experimental): needs sqlc v1.32.0 with scripts/sqlc-patches applied, see scripts/sqlc-patches/README.md
 SQLC_MSSQL ?= bin/sqlc
 sqlc-generate-mssql: sync-sqlc-options dotnet-publish-process
 	$(SQLC_MSSQL) -f sqlc.mssql.request.generated.yaml generate
@@ -56,11 +56,11 @@ $(WASM_PLUGIN_OUTPUT): $(WASM_SOURCES)
 # SQL Server syntax matrix (needs SQL Server running); builds come from scripts/sqlc-patches/build_sqlc.sh
 SQLC_UPSTREAM ?= bin/sqlc-upstream
 SQLC_PATCHED ?= bin/sqlc
-SQLC_REF := $(shell cut -c1-7 scripts/sqlc-patches/SQLC_REF)
+SQLC_REF := $(shell cat scripts/sqlc-patches/SQLC_REF)
 mssql-syntax-matrix: dotnet-publish-process
 	dotnet run --project end2end/MssqlSyntaxMatrix -- \
-		--sqlc "upstream=$(SQLC_UPSTREAM)@sqlc main ($(SQLC_REF))" \
-		--sqlc "patched=$(SQLC_PATCHED)@sqlc main ($(SQLC_REF)) + scripts/sqlc-patches" \
+		--sqlc "upstream=$(SQLC_UPSTREAM)@sqlc $(SQLC_REF)" \
+		--sqlc "patched=$(SQLC_PATCHED)@sqlc $(SQLC_REF) + scripts/sqlc-patches" \
 		--compile
 
 run-end2end-tests:

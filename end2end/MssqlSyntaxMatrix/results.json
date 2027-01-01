@@ -333,16 +333,14 @@
     "schemaError": null,
     "builds": {
       "upstream": {
-        "status": "Panic",
-        "level": "Panic",
-        "error": "panic: runtime error: invalid memory address or nil pointer dereference\ngithub.com/sqlc-dev/sqlc/internal/sql/validate.validateCopyfrom({0x?, 0x?})\ngithub.com/sqlc-dev/sqlc/internal/sql/validate.Cmd({0x?, 0x?}, {0x?, 0x?}, {0x?, 0x?})\ngithub.com/sqlc-dev/sqlc/internal/compiler.(*Compiler).parseQueryCore(0x?, 0x?, {0x?, 0x?}, 0x?)\ngithub.com/sqlc-dev/sqlc/internal/compiler.(*Compiler).parseQuery(0x?, {0x?, 0x?}, 0x?, {{0x?}})\ngithub.com/sqlc-dev/sqlc/internal/compiler.(*Compiler).analyzeStatements.func1(...)",
+        "status": "Ok",
+        "level": "Ok",
+        "error": "",
         "queries": [
           {
             "name": "CopyBooks",
-            "level": "Panic",
-            "findings": [
-              "Panic: sqlc panics: panic: runtime error: invalid memory address or nil pointer dereference"
-            ]
+            "level": "Ok",
+            "findings": []
           }
         ]
       },
@@ -384,16 +382,14 @@
     "schemaError": null,
     "builds": {
       "upstream": {
-        "status": "Panic",
-        "level": "Panic",
-        "error": "panic: runtime error: invalid memory address or nil pointer dereference\ngithub.com/sqlc-dev/sqlc/internal/sql/validate.validateCopyfrom({0x?, 0x?})\ngithub.com/sqlc-dev/sqlc/internal/sql/validate.Cmd({0x?, 0x?}, {0x?, 0x?}, {0x?, 0x?})\ngithub.com/sqlc-dev/sqlc/internal/compiler.(*Compiler).parseQueryCore(0x?, 0x?, {0x?, 0x?}, 0x?)\ngithub.com/sqlc-dev/sqlc/internal/compiler.(*Compiler).parseQuery(0x?, {0x?, 0x?}, 0x?, {{0x?}})\ngithub.com/sqlc-dev/sqlc/internal/compiler.(*Compiler).analyzeStatements.func1(...)",
+        "status": "Ok",
+        "level": "Ok",
+        "error": "",
         "queries": [
           {
             "name": "CopyEntries",
-            "level": "Panic",
-            "findings": [
-              "Panic: sqlc panics: panic: runtime error: invalid memory address or nil pointer dereference"
-            ]
+            "level": "Ok",
+            "findings": []
           }
         ]
       },
@@ -677,7 +673,7 @@
       "upstream": {
         "status": "Error",
         "level": "Dropped",
-        "error": "error parsing queries: no queries contained in paths query.sql",
+        "error": "error parsing queries: no queries contained in paths /privatequery.sql",
         "queries": [
           {
             "name": "BooksSinceDaysAgo",
@@ -691,7 +687,7 @@
       "patched": {
         "status": "Error",
         "level": "Dropped",
-        "error": "error parsing queries: no queries contained in paths query.sql",
+        "error": "error parsing queries: no queries contained in paths /privatequery.sql",
         "queries": [
           {
             "name": "BooksSinceDaysAgo",
@@ -772,7 +768,7 @@
       "upstream": {
         "status": "Error",
         "level": "Dropped",
-        "error": "error parsing queries: no queries contained in paths query.sql",
+        "error": "error parsing queries: no queries contained in paths /privatequery.sql",
         "queries": [
           {
             "name": "ListAuthorsNoCount",
@@ -786,7 +782,7 @@
       "patched": {
         "status": "Error",
         "level": "Dropped",
-        "error": "error parsing queries: no queries contained in paths query.sql",
+        "error": "error parsing queries: no queries contained in paths /privatequery.sql",
         "queries": [
           {
             "name": "ListAuthorsNoCount",
@@ -822,7 +818,7 @@
       "upstream": {
         "status": "Error",
         "level": "Dropped",
-        "error": "error parsing queries: no queries contained in paths query.sql",
+        "error": "error parsing queries: no queries contained in paths /privatequery.sql",
         "queries": [
           {
             "name": "MoveBooks",
@@ -836,7 +832,7 @@
       "patched": {
         "status": "Error",
         "level": "Dropped",
-        "error": "error parsing queries: no queries contained in paths query.sql",
+        "error": "error parsing queries: no queries contained in paths /privatequery.sql",
         "queries": [
           {
             "name": "MoveBooks",
@@ -872,7 +868,7 @@
       "upstream": {
         "status": "Error",
         "level": "Dropped",
-        "error": "error parsing queries: no queries contained in paths query.sql",
+        "error": "error parsing queries: no queries contained in paths /privatequery.sql",
         "queries": [
           {
             "name": "SafeDelete",
@@ -886,7 +882,7 @@
       "patched": {
         "status": "Error",
         "level": "Dropped",
-        "error": "error parsing queries: no queries contained in paths query.sql",
+        "error": "error parsing queries: no queries contained in paths /privatequery.sql",
         "queries": [
           {
             "name": "SafeDelete",
@@ -2613,7 +2609,7 @@
       "upstream": {
         "status": "Error",
         "level": "Dropped",
-        "error": "error parsing queries: no queries contained in paths query.sql",
+        "error": "error parsing queries: no queries contained in paths /privatequery.sql",
         "queries": [
           {
             "name": "TruncateBooksArchive",
@@ -4103,7 +4099,7 @@
       "upstream": {
         "status": "Error",
         "level": "Dropped",
-        "error": "error parsing queries: no queries contained in paths query.sql",
+        "error": "error parsing queries: no queries contained in paths /privatequery.sql",
         "queries": [
           {
             "name": "CreateAuthorWithId",
@@ -4117,7 +4113,7 @@
       "patched": {
         "status": "Error",
         "level": "Dropped",
-        "error": "error parsing queries: no queries contained in paths query.sql",
+        "error": "error parsing queries: no queries contained in paths /privatequery.sql",
         "queries": [
           {
             "name": "CreateAuthorWithId",
@@ -4366,7 +4362,7 @@
       "upstream": {
         "status": "Error",
         "level": "Dropped",
-        "error": "error parsing queries: no queries contained in paths query.sql",
+        "error": "error parsing queries: no queries contained in paths /privatequery.sql",
         "queries": [
           {
             "name": "CreateAuthorOutputInto",
@@ -4380,7 +4376,7 @@
       "patched": {
         "status": "Error",
         "level": "Dropped",
-        "error": "error parsing queries: no queries contained in paths query.sql",
+        "error": "error parsing queries: no queries contained in paths /privatequery.sql",
         "queries": [
           {
             "name": "CreateAuthorOutputInto",
@@ -5727,7 +5723,7 @@
       "upstream": {
         "status": "Error",
         "level": "Dropped",
-        "error": "error parsing queries: no queries contained in paths query.sql",
+        "error": "error parsing queries: no queries contained in paths /privatequery.sql",
         "queries": [
           {
             "name": "SyncTags",
@@ -5741,7 +5737,7 @@
       "patched": {
         "status": "Error",
         "level": "Dropped",
-        "error": "error parsing queries: no queries contained in paths query.sql",
+        "error": "error parsing queries: no queries contained in paths /privatequery.sql",
         "queries": [
           {
             "name": "SyncTags",
@@ -5774,7 +5770,7 @@
       "upstream": {
         "status": "Error",
         "level": "Dropped",
-        "error": "error parsing queries: no queries contained in paths query.sql",
+        "error": "error parsing queries: no queries contained in paths /privatequery.sql",
         "queries": [
           {
             "name": "UpsertAuthor",
@@ -5788,7 +5784,7 @@
       "patched": {
         "status": "Error",
         "level": "Dropped",
-        "error": "error parsing queries: no queries contained in paths query.sql",
+        "error": "error parsing queries: no queries contained in paths /privatequery.sql",
         "queries": [
           {
             "name": "UpsertAuthor",
@@ -5873,7 +5869,7 @@
       "upstream": {
         "status": "Error",
         "level": "Dropped",
-        "error": "error parsing queries: no queries contained in paths query.sql",
+        "error": "error parsing queries: no queries contained in paths /privatequery.sql",
         "queries": [
           {
             "name": "GetAuthorViaProc",
@@ -5887,7 +5883,7 @@
       "patched": {
         "status": "Error",
         "level": "Dropped",
-        "error": "error parsing queries: no queries contained in paths query.sql",
+        "error": "error parsing queries: no queries contained in paths /privatequery.sql",
         "queries": [
           {
             "name": "GetAuthorViaProc",

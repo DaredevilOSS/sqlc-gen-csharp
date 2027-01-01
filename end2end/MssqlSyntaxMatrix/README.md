@@ -4,7 +4,7 @@ What does sqlc need to support for a C# developer to use it with SQL Server? Thi
 evidence. Every file in [`cases/`](cases) is a small schema plus one or more sqlc queries, covering one T-SQL
 feature, and every case is run through:
 
-1. **each sqlc build** given on the command line (typically sqlc `main`, and sqlc `main` with the patches in
+1. **each sqlc build** given on the command line (typically the sqlc release in `SQLC_REF`, and the same release with the patches in
    [`scripts/sqlc-patches`](../../scripts/sqlc-patches)), with the `json` codegen, to get the parameters and
    result columns sqlc infers;
 2. **SQL Server itself**: the schema is created in a fresh database and the query is described with
@@ -14,7 +14,7 @@ feature, and every case is run through:
 4. optionally, **the C# compiler** on all the generated code (`--compile`).
 
 The result is [REPORT.md](REPORT.md) (and [results.json](results.json) for tooling). [ISSUES.md](ISSUES.md) groups
-what is missing into upstream issue drafts (sqlc vs. the teesql parser).
+what is missing into upstream issue drafts.
 
 | Level | Meaning |
 |-------|---------|
@@ -34,8 +34,8 @@ and one or more sqlc binaries:
 make mssql-syntax-matrix SQLC_UPSTREAM=/path/to/sqlc-main SQLC_PATCHED=/path/to/sqlc-patched
 # or directly
 dotnet run --project end2end/MssqlSyntaxMatrix -- \
-  --sqlc "upstream=/path/to/sqlc@sqlc main (1b37cde)" \
-  --sqlc "patched=/path/to/sqlc@sqlc main + patches" \
+  --sqlc "upstream=/path/to/sqlc@sqlc v1.32.0" \
+  --sqlc "patched=/path/to/sqlc@sqlc v1.32.0 + patches" \
   --compile [--filter select/]
 ```
 

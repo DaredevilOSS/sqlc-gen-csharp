@@ -153,8 +153,8 @@ CI fails if any of the generated artifacts above is stale (`sqlc diff`, `git dif
   WASI SDK produces. The override relies on private SDK item names - re-verify after any SDK upgrade.
 
 **SQL Server (experimental)**
-- sqlc releases have no `mssql` engine; it is on sqlc `main` and this plugin needs it with the patches in
-  `scripts/sqlc-patches` (`SQLC_REF` pins the commit; `build_sqlc.sh bin` builds `bin/sqlc-upstream` and `bin/sqlc`).
+- sqlc has an `mssql` engine since v1.32.0, but this plugin still needs it with the patches in
+  `scripts/sqlc-patches` (`SQLC_REF` pins the sqlc release; `build_sqlc.sh bin` builds `bin/sqlc-upstream` and `bin/sqlc`).
   That is why the SQL Server examples live in `sqlc.mssql.ci.yaml` and are checked by `.github/workflows/mssql.yml`,
   while `sqlc.ci.yaml` stays on the pinned sqlc release. The mssql e2e tests still run in the normal e2e jobs.
 - sqlc's mssql catalog calls the default schema `public` (and lists it twice); `dbo.x` and `x` are the same table.
@@ -245,7 +245,7 @@ CI fails if any of the generated artifacts above is stale (`sqlc diff`, `git dif
 | `sqlc.slice`       | 🚫 (use arrays) | ✅ | ✅ | runtime `Utils.TransformQueryForSliceArgs` |
 
 SQL Server (experimental, `MssqlDriver`) supports every annotation and macro above. `:execlastid` relies on a user-written
-`OUTPUT INSERTED.id`, `:copyfrom` uses `SqlBulkCopy`. It needs sqlc `main` with `scripts/sqlc-patches` (section 3).
+`OUTPUT INSERTED.id`, `:copyfrom` uses `SqlBulkCopy`. It needs sqlc v1.32.0 with `scripts/sqlc-patches` (section 3).
 
 ### Target frameworks
 - The plugin projects (section 1 graph) and the tooling/test projects target `net10.0`; SDK pinned in `global.json`.
@@ -261,7 +261,7 @@ make generate-end2end-tests
 make test-plugin           # everything above + build + end-to-end tests (Docker)
 make setup-wasm-plugin     # WASM plugin -> dist/plugin.wasm (needs wasi-experimental workload + WASI SDK 25 in WASI_SDK_PATH)
 sqlc -f sqlc.ci.yaml diff  # WASM output must equal the committed examples
-scripts/sqlc-patches/build_sqlc.sh bin   # sqlc main (+ patches) for SQL Server
+scripts/sqlc-patches/build_sqlc.sh bin   # sqlc v1.32.0 (+ patches) for SQL Server
 make sqlc-generate-mssql   # regenerate the SQL Server examples with bin/sqlc
 make mssql-syntax-matrix   # T-SQL syntax matrix (SQL Server running)
 make dotnet-format

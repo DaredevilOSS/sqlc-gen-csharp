@@ -1,7 +1,7 @@
-From 9dd9acff1977691733732dab80b1b22faaf89bd5 Mon Sep 17 00:00:00 2001
+From e39958d38362ce9eb1a79efdd78d9455bd7d617d Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 27 Oct 2026 14:09:46 +0000
-Subject: [PATCH 4/4] mssql: parameter names are case-insensitive, as in SQL
+Subject: [PATCH 3/3] mssql: parameter names are case-insensitive, as in SQL
  Server
 
 ---
@@ -10,10 +10,10 @@ Subject: [PATCH 4/4] mssql: parameter names are case-insensitive, as in SQL
  2 files changed, 30 insertions(+), 3 deletions(-)
 
 diff --git a/internal/sql/preprocess/dialect.go b/internal/sql/preprocess/dialect.go
-index 8c8e45456..79d1a8af2 100644
+index bffbd4e6b..38505293a 100644
 --- a/internal/sql/preprocess/dialect.go
 +++ b/internal/sql/preprocess/dialect.go
-@@ -64,6 +64,11 @@ type Dialect struct {
+@@ -68,6 +68,11 @@ type Dialect struct {
  	// identifiers. It decides the case of a parameter named by a bare
  	// reference, e.g. sqlc.arg(FooBar).
  	FoldIdentifier bool
@@ -25,7 +25,7 @@ index 8c8e45456..79d1a8af2 100644
  }
  
  var dialects = map[config.Engine]Dialect{
-@@ -93,9 +98,10 @@ var dialects = map[config.Engine]Dialect{
+@@ -98,9 +103,10 @@ var dialects = map[config.Engine]Dialect{
  	},
  	// SQL Server binds by name with @name. Identifiers keep their case.
  	config.EngineMSSQL: {
@@ -40,20 +40,20 @@ index 8c8e45456..79d1a8af2 100644
  	// ClickHouse binds with an unnumbered ?, like MySQL, and its identifiers
  	// keep their case.
 diff --git a/internal/sql/preprocess/preprocess.go b/internal/sql/preprocess/preprocess.go
-index 1af0f074a..591f157dd 100644
+index 2e55b5664..596f6028e 100644
 --- a/internal/sql/preprocess/preprocess.go
 +++ b/internal/sql/preprocess/preprocess.go
-@@ -216,6 +216,9 @@ func Dialected(d Dialect, src string) *Result {
- 		}
+@@ -217,6 +217,9 @@ func Dialected(d Dialect, src string) *Result {
  
  		stmt.Dollar, stmt.ParamErr = validatePlaceholders(occs)
+ 		d := d.forStatement(occs)
 +		if d.CaseInsensitiveParams {
 +			canonicalizeNames(occs)
 +		}
  		stmt.Params = number(d, occs)
  		stmt.Numbers = map[int]int{}
  
-@@ -401,3 +404,21 @@ func (d Dialect) replacement(occ *occurrence) string {
+@@ -419,3 +422,21 @@ func (d Dialect) replacement(occ *occurrence) string {
  		return "?"
  	}
  }
@@ -76,5 +76,5 @@ index 1af0f074a..591f157dd 100644
 +	}
 +}
 -- 
-2.43.0
+2.56.1
 

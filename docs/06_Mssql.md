@@ -1,7 +1,7 @@
 # SQL Server (experimental)
-> **Status: experimental.** sqlc's SQL Server engine (`engine: mssql`) is only on sqlc `main`, and this plugin
-> currently needs it with the patches in [`scripts/sqlc-patches`](scripts/sqlc-patches) (macros, `:copyfrom`,
-> `TRUNCATE`, case-insensitive parameter names). What sqlc does and does not support yet is tracked, with SQL Server
+> **Status: experimental.** sqlc's SQL Server engine (`engine: mssql`) shipped in sqlc v1.32.0, but this plugin
+> still needs it with the patches in [`scripts/sqlc-patches`](scripts/sqlc-patches) (macros, `TRUNCATE`,
+> case-insensitive parameter names): without them, `sqlc.arg`/`sqlc.narg`/`sqlc.slice` are left in the SQL as they are and `sqlc.embed` fails. What sqlc does and does not support yet is tracked, with SQL Server
 > itself as the reference, in the [T-SQL syntax matrix](end2end/MssqlSyntaxMatrix/REPORT.md).
 
 ```yaml
