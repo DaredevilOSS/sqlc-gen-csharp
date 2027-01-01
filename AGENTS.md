@@ -154,7 +154,7 @@ CI fails if any of the generated artifacts above is stale (`sqlc diff`, `git dif
 
 **SQL Server (experimental)**
 - sqlc has an `mssql` engine since v1.32.0, but this plugin still needs it with the patches in
-  `scripts/sqlc-patches` (`SQLC_REF` pins the sqlc release; `build_sqlc.sh bin` builds `bin/sqlc-upstream` and `bin/sqlc`).
+  `scripts/sqlc-patches` (built from the same sqlc release as everything else, `SQLC_VERSION` in `scripts/tool-versions.env`; `build_sqlc.sh bin` builds `bin/sqlc-upstream` and `bin/sqlc`).
   That is why the SQL Server examples live in `sqlc.mssql.ci.yaml` and are checked by `.github/workflows/mssql.yml`,
   while `sqlc.ci.yaml` stays on the pinned sqlc release. The mssql e2e tests still run in the normal e2e jobs.
 - sqlc's mssql catalog calls the default schema `public` (and lists it twice); `dbo.x` and `x` are the same table.

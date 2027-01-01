@@ -40,7 +40,7 @@ public class MssqlAsyncEnumerableTester
     {
         await SeedAuthors(QuerySql);
 
-        var actual = await ToListAsync(QuerySql.ListAuthorsAsync(new QuerySql.ListAuthorsArgs(0, 10)));
+        var actual = await ToListAsync(QuerySql.ListAuthorsAsync(new QuerySql.ListAuthorsArgs(Limit: 10, Offset: 0)));
 
         Assert.That(actual.ConvertAll(a => a.Name), Is.EqualTo(new[] { "Alpha", "Bravo", "Charlie" }));
         Assert.That(actual[0].Bio, Is.Null);
@@ -50,7 +50,7 @@ public class MssqlAsyncEnumerableTester
     [Test]
     public async Task TestListAuthorsEmpty()
     {
-        var actual = await ToListAsync(QuerySql.ListAuthorsAsync(new QuerySql.ListAuthorsArgs(0, 10)));
+        var actual = await ToListAsync(QuerySql.ListAuthorsAsync(new QuerySql.ListAuthorsArgs(Limit: 10, Offset: 0)));
         Assert.That(actual, Is.Empty);
     }
 
@@ -59,7 +59,7 @@ public class MssqlAsyncEnumerableTester
     {
         await SeedAuthors(QuerySql);
 
-        await foreach (var author in QuerySql.ListAuthorsAsync(new QuerySql.ListAuthorsArgs(0, 10)))
+        await foreach (var author in QuerySql.ListAuthorsAsync(new QuerySql.ListAuthorsArgs(Limit: 10, Offset: 0)))
         {
             Assert.That(author.Name, Is.EqualTo("Alpha"));
             break;
@@ -76,11 +76,11 @@ public class MssqlAsyncEnumerableTester
         var transactionalQuerySql = QuerySql.WithTransaction(transaction);
         await SeedAuthors(transactionalQuerySql);
 
-        var actual = await ToListAsync(transactionalQuerySql.ListAuthorsAsync(new QuerySql.ListAuthorsArgs(0, 10)));
+        var actual = await ToListAsync(transactionalQuerySql.ListAuthorsAsync(new QuerySql.ListAuthorsArgs(Limit: 10, Offset: 0)));
 
         Assert.That(actual, Has.Count.EqualTo(3));
         transaction.Rollback();
-        Assert.That(await ToListAsync(QuerySql.ListAuthorsAsync(new QuerySql.ListAuthorsArgs(0, 10))), Is.Empty);
+        Assert.That(await ToListAsync(QuerySql.ListAuthorsAsync(new QuerySql.ListAuthorsArgs(Limit: 10, Offset: 0))), Is.Empty);
     }
 
     [Test]
@@ -101,7 +101,7 @@ public class MssqlAsyncEnumerableTester
 
         Assert.CatchAsync<OperationCanceledException>(async () =>
         {
-            await foreach (var _ in QuerySql.ListAuthorsAsync(new QuerySql.ListAuthorsArgs(0, 10), cts.Token)) { }
+            await foreach (var _ in QuerySql.ListAuthorsAsync(new QuerySql.ListAuthorsArgs(Limit: 10, Offset: 0), cts.Token)) { }
         });
     }
 }

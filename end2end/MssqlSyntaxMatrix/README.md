@@ -4,7 +4,7 @@ What does sqlc need to support for a C# developer to use it with SQL Server? Thi
 evidence. Every file in [`cases/`](cases) is a small schema plus one or more sqlc queries, covering one T-SQL
 feature, and every case is run through:
 
-1. **each sqlc build** given on the command line (typically the sqlc release in `SQLC_REF`, and the same release with the patches in
+1. **each sqlc build** given on the command line (typically the sqlc release in `scripts/tool-versions.env`, and the same release with the patches in
    [`scripts/sqlc-patches`](../../scripts/sqlc-patches)), with the `json` codegen, to get the parameters and
    result columns sqlc infers;
 2. **SQL Server itself**: the schema is created in a fresh database and the query is described with

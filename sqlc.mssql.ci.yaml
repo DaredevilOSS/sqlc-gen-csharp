@@ -1,5 +1,5 @@
 # SQL Server (experimental). Kept apart from sqlc.ci.yaml because it needs sqlc with the patches in
-# scripts/sqlc-patches (built from the release in SQLC_REF). See .github/workflows/mssql.yml.
+# scripts/sqlc-patches (built from the sqlc release in scripts/tool-versions.env). See .github/workflows/mssql.yml.
 version: "2"
 plugins:
   - name: csharp

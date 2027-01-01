@@ -56,7 +56,7 @@ $(WASM_PLUGIN_OUTPUT): $(WASM_SOURCES)
 # SQL Server syntax matrix (needs SQL Server running); builds come from scripts/sqlc-patches/build_sqlc.sh
 SQLC_UPSTREAM ?= bin/sqlc-upstream
 SQLC_PATCHED ?= bin/sqlc
-SQLC_REF := $(shell cat scripts/sqlc-patches/SQLC_REF)
+SQLC_REF := v$(shell grep '^SQLC_VERSION=' scripts/tool-versions.env | cut -d= -f2)
 mssql-syntax-matrix: dotnet-publish-process
 	dotnet run --project end2end/MssqlSyntaxMatrix -- \
 		--sqlc "upstream=$(SQLC_UPSTREAM)@sqlc $(SQLC_REF)" \
