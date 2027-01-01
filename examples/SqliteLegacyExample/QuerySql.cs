@@ -115,8 +115,8 @@ namespace SqliteLegacyExampleGen
         };
         public class ListAuthorsArgs
         {
-            public int Offset { get; set; }
             public int Limit { get; set; }
+            public int Offset { get; set; }
         };
         public async Task<List<ListAuthorsRow>> ListAuthorsAsync(ListAuthorsArgs args)
         {
@@ -127,8 +127,8 @@ namespace SqliteLegacyExampleGen
                     await connection.OpenAsync();
                     using (var command = new SqliteCommand(ListAuthorsSql, connection))
                     {
-                        command.Parameters.AddWithValue("@offset", args.Offset);
                         command.Parameters.AddWithValue("@limit", args.Limit);
+                        command.Parameters.AddWithValue("@offset", args.Offset);
                         using (var reader = await command.ExecuteReaderAsync())
                         {
                             var result = new List<ListAuthorsRow>();
@@ -146,8 +146,8 @@ namespace SqliteLegacyExampleGen
             {
                 command.CommandText = ListAuthorsSql;
                 command.Transaction = this.Transaction;
-                command.Parameters.AddWithValue("@offset", args.Offset);
                 command.Parameters.AddWithValue("@limit", args.Limit);
+                command.Parameters.AddWithValue("@offset", args.Offset);
                 using (var reader = await command.ExecuteReaderAsync())
                 {
                     var result = new List<ListAuthorsRow>();

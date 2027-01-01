@@ -105,14 +105,14 @@ public class QuerySql : IDisposable
     };
     public class ListAuthorsArgs
     {
-        public required int Offset { get; init; }
         public required int Limit { get; init; }
+        public required int Offset { get; init; }
     };
     public async Task<List<ListAuthorsRow>> ListAuthorsAsync(ListAuthorsArgs args)
     {
         var queryParams = new Dictionary<string, object?>();
-        queryParams.Add("offset", args.Offset);
         queryParams.Add("limit", args.Limit);
+        queryParams.Add("offset", args.Offset);
         if (this.Transaction == null)
         {
             using (var connection = await GetDataSource().OpenConnectionAsync())
