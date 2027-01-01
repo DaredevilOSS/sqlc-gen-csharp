@@ -42,7 +42,7 @@ WHERE id = ANY($1::BIGINT []);
 -- name: GetAuthorsByIdsAndNames :many
 SELECT *
 FROM authors
-WHERE id = ANY($1::BIGINT []) AND name = ANY($2::TEXT []);;
+WHERE id = ANY($1::BIGINT []) AND name = ANY($2::TEXT []);
 
 -- name: CreateBook :execlastid
 INSERT INTO books (name, author_id) VALUES ($1, $2) RETURNING id;

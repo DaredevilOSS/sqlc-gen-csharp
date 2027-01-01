@@ -99,14 +99,14 @@ public class QuerySql : IDisposable
     };
     public class ListAuthorsArgs
     {
-        public required int Offset { get; init; }
         public required int Limit { get; init; }
+        public required int Offset { get; init; }
     };
     public async IAsyncEnumerable<ListAuthorsRow> ListAuthorsAsync(ListAuthorsArgs args, [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
         var queryParams = new Dictionary<string, object?>();
-        queryParams.Add("offset", args.Offset);
         queryParams.Add("limit", args.Limit);
+        queryParams.Add("offset", args.Offset);
         if (this.Transaction == null)
         {
             using (var connection = await GetDataSource().OpenConnectionAsync(cancellationToken))

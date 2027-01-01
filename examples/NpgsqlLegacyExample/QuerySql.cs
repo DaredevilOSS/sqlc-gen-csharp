@@ -136,8 +136,8 @@ namespace NpgsqlLegacyExampleGen
         };
         public class ListAuthorsArgs
         {
-            public int Offset { get; set; }
             public int Limit { get; set; }
+            public int Offset { get; set; }
         };
         public async Task<List<ListAuthorsRow>> ListAuthorsAsync(ListAuthorsArgs args)
         {
@@ -148,8 +148,8 @@ namespace NpgsqlLegacyExampleGen
                     using (var command = connection.CreateCommand())
                     {
                         command.CommandText = ListAuthorsSql;
-                        command.Parameters.AddWithValue("@offset", args.Offset);
                         command.Parameters.AddWithValue("@limit", args.Limit);
+                        command.Parameters.AddWithValue("@offset", args.Offset);
                         using (var reader = await command.ExecuteReaderAsync())
                         {
                             var result = new List<ListAuthorsRow>();
@@ -167,8 +167,8 @@ namespace NpgsqlLegacyExampleGen
             {
                 command.CommandText = ListAuthorsSql;
                 command.Transaction = this.Transaction;
-                command.Parameters.AddWithValue("@offset", args.Offset);
                 command.Parameters.AddWithValue("@limit", args.Limit);
+                command.Parameters.AddWithValue("@offset", args.Offset);
                 using (var reader = await command.ExecuteReaderAsync())
                 {
                     var result = new List<ListAuthorsRow>();

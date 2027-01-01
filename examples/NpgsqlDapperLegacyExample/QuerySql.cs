@@ -106,14 +106,14 @@ namespace NpgsqlDapperLegacyExampleGen
         };
         public class ListAuthorsArgs
         {
-            public int Offset { get; set; }
             public int Limit { get; set; }
+            public int Offset { get; set; }
         };
         public async Task<List<ListAuthorsRow>> ListAuthorsAsync(ListAuthorsArgs args)
         {
             var queryParams = new Dictionary<string, object>();
-            queryParams.Add("offset", args.Offset);
             queryParams.Add("limit", args.Limit);
+            queryParams.Add("offset", args.Offset);
             if (this.Transaction == null)
             {
                 using (var connection = await GetDataSource().OpenConnectionAsync())
