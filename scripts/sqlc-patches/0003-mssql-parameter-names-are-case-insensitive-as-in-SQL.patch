@@ -1,0 +1,92 @@
+From 69c0eb06d7887926d83504ba99bb7cc7cada271c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 27 Oct 2026 14:09:46 +0000
+Subject: [PATCH 3/3] mssql: parameter names are case-insensitive, as in SQL
+ Server
+
+---
+ internal/sql/preprocess/dialect.go    | 12 +++++++++---
+ internal/sql/preprocess/preprocess.go | 26 ++++++++++++++++++++++++++
+ 2 files changed, 35 insertions(+), 3 deletions(-)
+
+diff --git a/internal/sql/preprocess/dialect.go b/internal/sql/preprocess/dialect.go
+index bffbd4e6b..38505293a 100644
+--- a/internal/sql/preprocess/dialect.go
++++ b/internal/sql/preprocess/dialect.go
+@@ -68,6 +68,11 @@ type Dialect struct {
+ 	// identifiers. It decides the case of a parameter named by a bare
+ 	// reference, e.g. sqlc.arg(FooBar).
+ 	FoldIdentifier bool
++
++	// CaseInsensitiveParams reports whether parameter names that differ only
++	// in case are the same parameter, as @Name and @name are in SQL Server.
++	// Every use is written with the spelling of the first one.
++	CaseInsensitiveParams bool
+ }
+ 
+ var dialects = map[config.Engine]Dialect{
+@@ -98,9 +103,10 @@ var dialects = map[config.Engine]Dialect{
+ 	},
+ 	// SQL Server binds by name with @name. Identifiers keep their case.
+ 	config.EngineMSSQL: {
+-		Style:              StyleAtName,
+-		AtSign:             true,
+-		NestedBlockComment: true,
++		Style:                 StyleAtName,
++		AtSign:                true,
++		NestedBlockComment:    true,
++		CaseInsensitiveParams: true,
+ 	},
+ 	// ClickHouse binds with an unnumbered ?, like MySQL, and its identifiers
+ 	// keep their case.
+diff --git a/internal/sql/preprocess/preprocess.go b/internal/sql/preprocess/preprocess.go
+index 2e55b5664..7adf4d55a 100644
+--- a/internal/sql/preprocess/preprocess.go
++++ b/internal/sql/preprocess/preprocess.go
+@@ -217,6 +217,9 @@ func Dialected(d Dialect, src string) *Result {
+ 
+ 		stmt.Dollar, stmt.ParamErr = validatePlaceholders(occs)
+ 		d := d.forStatement(occs)
++		if d.CaseInsensitiveParams {
++			canonicalizeNames(occs)
++		}
+ 		stmt.Params = number(d, occs)
+ 		stmt.Numbers = map[int]int{}
+ 
+@@ -399,6 +402,11 @@ func (d Dialect) replacement(occ *occurrence) string {
+ 		if occ.kind == kindSlice {
+ 			return fmt.Sprintf("/*SLICE:%s*/@%s", occ.name, occ.name)
+ 		}
++		if strings.HasPrefix(occ.ident, "@") {
++			// A native @name stays as written; SQL Server matches it
++			// regardless of case.
++			return occ.ident
++		}
+ 		return "@" + occ.name
+ 	case StyleDollar:
+ 		// PostgreSQL passes a slice as a single array parameter, so it needs no
+@@ -419,3 +427,21 @@ func (d Dialect) replacement(occ *occurrence) string {
+ 		return "?"
+ 	}
+ }
++
++// canonicalizeNames gives every parameter the spelling of its first use when
++// names that differ only in case refer to the same parameter.
++func canonicalizeNames(occs []occurrence) {
++	first := map[string]string{}
++	for i := range occs {
++		occ := &occs[i]
++		if occ.kind == kindEmbed || occ.kind == kindNative {
++			continue
++		}
++		key := strings.ToLower(occ.name)
++		if name, ok := first[key]; ok {
++			occ.name = name
++			continue
++		}
++		first[key] = occ.name
++	}
++}
+-- 
+2.56.1
+
