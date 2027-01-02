@@ -4,8 +4,8 @@ version: "2"
 plugins:
 - name: csharp
   wasm:
-    url: https://github.com/DaredevilOSS/sqlc-gen-csharp/releases/download/v0.25.0/sqlc-gen-csharp.wasm
-    sha256: 161edf1070f25b6002cd0ba1589eb93596018d7b083d44512338dd0161fb71f4
+    url: https://github.com/DaredevilOSS/sqlc-gen-csharp/releases/download/v0.25.1/sqlc-gen-csharp.wasm
+    sha256: 91a3486f1bc0743a777a9c4381dd79ad2862c78150f417380d6bc04c3d771a52
 sql:
   # For PostgresSQL
   - schema: schema.sql
